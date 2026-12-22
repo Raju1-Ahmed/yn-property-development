@@ -76,7 +76,7 @@ function Footer() {
       <div className="footer-links"><p className="footer-label">EXPLORE</p><div><Link to="/">Home</Link><Link to="/about">About Us</Link><Link to="/services">Services</Link><Link to="/process">Our Process</Link><Link to="/projects">Projects</Link><Link to="/contact">Contact Us</Link></div></div>
       <div className="footer-links footer-links--services"><p className="footer-label">OUR SERVICES</p><div><Link to="/services/design">Design</Link><Link to="/services/demolition">Demolition</Link><Link to="/services/civil-works">Civil Works</Link><Link to="/services/construction">Construction</Link><Link to="/services/property-sales">Property Sales</Link></div></div>
     </div>
-    <div className="footer-bottom"><span>© {new Date().getFullYear()} YN Property Development</span><span className="footer-bottom__actions"><Link to="/privacy-policy">Privacy Policy</Link><Link className="footer-home-button" to="/">Go to Home <span aria-hidden="true">↗</span></Link></span></div>
+    <div className="footer-bottom"><span>© {new Date().getFullYear()} YN Property Development</span><span className="footer-bottom__actions"><Link to="/privacy-policy">Privacy Policy</Link></span></div>
   </div></footer>
 }
 

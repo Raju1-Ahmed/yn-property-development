@@ -179,9 +179,6 @@ button { font: inherit; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding: 23px 0; border-top: 1px solid rgba(255, 255, 255, .13); color: rgba(255, 255, 255, .43); font-size: 11px; }
 .footer-bottom a { color: inherit; }
 .footer-bottom__actions { display: inline-flex; align-items: center; gap: 20px; }
-.footer-home-button { display: inline-flex; align-items: center; gap: 9px; padding: 10px 14px; color: var(--yn-navy) !important; background: var(--yn-gold); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; transition: background .2s ease, transform .2s ease; }
-.footer-home-button span { font-size: 15px; font-weight: 400; }
-.footer-home-button:hover { background: var(--yn-white); transform: translateY(-1px); }
 .footer-separator { margin: 0 10px; color: var(--yn-gold); }
 
 .page-hero { position: relative; min-height: 540px; display: flex; align-items: end; overflow: hidden; color: var(--yn-white); background: var(--yn-navy); isolation: isolate; }
