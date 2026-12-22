@@ -97,6 +97,20 @@ function AboutPage() {
   </>
 }
 
+function ProcessPage() {
+  return <>
+    <Header />
+    <main className="process-page">
+      <section className="page-hero page-hero--process" aria-labelledby="process-page-title"><img src={constructionImage} alt="Residential construction development in progress" /><div className="page-hero__overlay" /><div className="section-shell page-hero__content"><p className="eyebrow">THE COMPLETE JOURNEY</p><h1 id="process-page-title">Our Property<br /><em>Development Process.</em></h1><p>Five connected divisions working together from your first idea for a block of land through to the sale of the finished property.</p></div></section>
+      <section className="process-intro section" aria-labelledby="process-intro-title"><div className="section-shell process-intro__grid"><div><p className="section-kicker">HOW WE WORK</p><h2 id="process-intro-title">One connected<br /><em>development journey.</em></h2></div><div className="about-copy"><p>YN Property Development brings together five core divisions to manage the property development journey in-house: Design, Demolition, Civil Works, Construction and Property Sales.</p><p>You have one point of contact throughout the project, while the people designing, preparing, building and selling your development work together from the start.</p></div></div></section>
+      <section className="process-journey section section--dark" aria-labelledby="journey-title"><div className="section-shell"><div className="section-heading section-heading--light"><div><p className="section-kicker">FROM LAND TO COMPLETION</p><h2 id="journey-title">Five stages.<br /><em>One team.</em></h2></div><p>Each stage connects to the next so your development can move forward with the right people involved from the start.</p></div><div className="process-page-timeline">{processStages.map((stage, index) => { const service = services[index]; return <article className="process-page-stage" key={stage.path}><div className="process-page-stage__media"><img src={service.image} alt={`${stage.label} stage of the property development process`} /><span>{stage.number}</span></div><div className="process-page-stage__content"><p className="process-page-stage__label">STAGE {stage.number}</p><h3>{stage.label}</h3><p>{stage.description}</p><Link className="text-link text-link--light" to={stage.path}>Explore {stage.label} <span aria-hidden="true">↗</span></Link></div>{index < processStages.length - 1 && <div className="process-page-stage__connector" aria-hidden="true"><span /></div>}</article> })}</div></div></section>
+      <section className="process-contact section" aria-labelledby="process-contact-title"><div className="section-shell process-contact__grid"><div><p className="section-kicker">ONE POINT OF CONTACT</p><h2 id="process-contact-title">A development process<br /><em>that stays connected.</em></h2></div><div className="about-copy"><p>From the initial land and planning discussion through to the sale of the finished homes or lots, you have one point of contact throughout the project.</p><p>Our teams coordinate across each stage of the journey. The process is shaped around your land, plans and project requirements rather than a fixed promise about approvals or completion dates.</p></div></div></section>
+      <FinalCta />
+    </main>
+    <Footer />
+  </>
+}
+
 function NotFoundPage() { return <><Header /><main className="not-found"><div className="section-shell"><p className="section-kicker">PAGE NOT FOUND</p><h1>Let's get you<br /><em>back on track.</em></h1><Link className="button button--dark" to="/">Go to Home <span aria-hidden="true">↗</span></Link></div></main><Footer /></> }
 
 function BackToTop() {
@@ -114,6 +128,6 @@ function BackToTop() {
   return <button className={`back-to-top${visible ? ' is-visible' : ''}`} type="button" onClick={scrollToHeader} aria-label="Back to top"><span aria-hidden="true">↑</span></button>
 }
 
-function App() { return <><Routes><Route path="/" element={<HomePage />} /><Route path="/about" element={<AboutPage />} /><Route path="*" element={<NotFoundPage />} /></Routes><BackToTop /></> }
+function App() { return <><Routes><Route path="/" element={<HomePage />} /><Route path="/about" element={<AboutPage />} /><Route path="/process" element={<ProcessPage />} /><Route path="*" element={<NotFoundPage />} /></Routes><BackToTop /></> }
 
 createRoot(document.getElementById('root')).render(<StrictMode><BrowserRouter><App /></BrowserRouter></StrictMode>)
