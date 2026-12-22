@@ -111,6 +111,48 @@ function ProcessPage() {
   </>
 }
 
+function ContactPage() {
+  const [form, setForm] = useState({ fullName: '', phone: '', email: '', service: '', location: '', details: '' })
+  const [errors, setErrors] = useState({})
+  const [status, setStatus] = useState('')
+
+  const updateField = (event) => {
+    const { name, value } = event.target
+    setForm((current) => ({ ...current, [name]: value }))
+    setErrors((current) => ({ ...current, [name]: '' }))
+    setStatus('')
+  }
+
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    const nextErrors = {}
+    if (!form.fullName.trim()) nextErrors.fullName = 'Please enter your full name.'
+    if (!/^\+?[0-9 ()-]{8,}$/.test(form.phone.trim())) nextErrors.phone = 'Please enter a valid phone number.'
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) nextErrors.email = 'Please enter a valid email address.'
+    if (!form.service) nextErrors.service = 'Please select a service.'
+    if (!form.location.trim()) nextErrors.location = 'Please enter the project location.'
+    if (!form.details.trim()) nextErrors.details = 'Please tell us about your project.'
+    setErrors(nextErrors)
+    if (Object.keys(nextErrors).length === 0) setStatus('Your enquiry details are ready. Secure form delivery will be connected once the approved email service is configured.')
+  }
+
+  return <>
+    <Header />
+    <main className="contact-page">
+      <section className="page-hero page-hero--contact" aria-labelledby="contact-page-title"><img src={salesImage} alt="Modern residential property development" /><div className="page-hero__overlay" /><div className="section-shell page-hero__content"><p className="eyebrow">START A CONVERSATION</p><h1 id="contact-page-title">Contact YN Property<br /><em>Development.</em></h1><p>Tell us about your land, plans and project requirements.</p></div></section>
+
+      <section className="contact-details section" aria-labelledby="contact-details-title"><div className="section-shell contact-details__grid"><div><p className="section-kicker">GET IN TOUCH</p><h2 id="contact-details-title">Let's discuss<br /><em>your project.</em></h2><p className="contact-details__intro">Have a property development project in mind? Get in touch with YN Property Development to discuss your land, plans and project requirements.</p></div><div className="contact-info"><div className="contact-info__item"><span className="contact-info__icon" aria-hidden="true">☎</span><div><p className="contact-info__label">PHONE</p><a href="tel:0431270377">0431 270 377</a></div></div><div className="contact-info__item"><span className="contact-info__icon" aria-hidden="true">✉</span><div><p className="contact-info__label">EMAIL</p><a href="mailto:ynpropertydevelopment@gmail.com">ynpropertydevelopment@gmail.com</a></div></div><div className="contact-info__item"><span className="contact-info__icon" aria-hidden="true">⌖</span><div><p className="contact-info__label">ADDRESS</p><address>84 Browns Plains Rd,<br />Browns Plains, Brisbane QLD 4118,<br />Australia.</address><a className="contact-map-link" href="https://www.google.com/maps/search/?api=1&query=84+Browns+Plains+Rd+Browns+Plains+QLD+4118+Australia" target="_blank" rel="noreferrer">Open in Google Maps <span aria-hidden="true">↗</span></a></div></div></div></div></section>
+
+      <section className="enquiry-section section section--dark" aria-labelledby="enquiry-title"><div className="section-shell enquiry-grid"><div className="enquiry-intro"><p className="section-kicker">PROJECT ENQUIRY</p><h2 id="enquiry-title">Tell us about<br /><em>your development.</em></h2><p>Complete the form and provide as much detail as you can about your land, plans and project requirements.</p><p className="enquiry-note">Your information will only be used to respond to your project enquiry. It will not be added to marketing communications without appropriate consent.</p></div><form className="enquiry-form" onSubmit={handleSubmit} noValidate><div className="form-row"><FormField label="Full Name" name="fullName" value={form.fullName} onChange={updateField} error={errors.fullName} /><FormField label="Phone Number" name="phone" type="tel" value={form.phone} onChange={updateField} error={errors.phone} /></div><div className="form-row"><FormField label="Email Address" name="email" type="email" value={form.email} onChange={updateField} error={errors.email} /><div className="form-field"><label htmlFor="service">Service Required <span>*</span></label><select id="service" name="service" value={form.service} onChange={updateField} aria-invalid={Boolean(errors.service)}><option value="">Select a service</option><option>Design</option><option>Demolition</option><option>Civil Works</option><option>Construction</option><option>Property Sales</option><option>Complete Property Development</option><option>Other</option></select>{errors.service && <small>{errors.service}</small>}</div></div><FormField label="Project Location" name="location" value={form.location} onChange={updateField} error={errors.location} /><div className="form-field"><label htmlFor="details">Project Details <span>*</span></label><textarea id="details" name="details" rows="6" value={form.details} onChange={updateField} aria-invalid={Boolean(errors.details)} placeholder="Tell us about your land, plans and project requirements." />{errors.details && <small>{errors.details}</small>}</div><div className="form-consent"><span aria-hidden="true">✓</span><p>By submitting this form, you acknowledge our <Link to="/privacy-policy">Privacy Policy</Link>.</p></div><button className="button button--primary form-submit" type="submit">Submit Project Enquiry <span aria-hidden="true">↗</span></button>{status && <p className="form-status" role="status">{status}</p>}</form></div></section>
+
+      <FinalCta />
+    </main>
+    <Footer />
+  </>
+}
+
+function FormField({ label, name, type = 'text', value, onChange, error }) { return <div className="form-field"><label htmlFor={name}>{label} <span>*</span></label><input id={name} name={name} type={type} value={value} onChange={onChange} aria-invalid={Boolean(error)} />{error && <small>{error}</small>}</div> }
+
 function NotFoundPage() { return <><Header /><main className="not-found"><div className="section-shell"><p className="section-kicker">PAGE NOT FOUND</p><h1>Let's get you<br /><em>back on track.</em></h1><Link className="button button--dark" to="/">Go to Home <span aria-hidden="true">↗</span></Link></div></main><Footer /></> }
 
 function BackToTop() {
@@ -128,6 +170,6 @@ function BackToTop() {
   return <button className={`back-to-top${visible ? ' is-visible' : ''}`} type="button" onClick={scrollToHeader} aria-label="Back to top"><span aria-hidden="true">↑</span></button>
 }
 
-function App() { return <><Routes><Route path="/" element={<HomePage />} /><Route path="/about" element={<AboutPage />} /><Route path="/process" element={<ProcessPage />} /><Route path="*" element={<NotFoundPage />} /></Routes><BackToTop /></> }
+function App() { return <><Routes><Route path="/" element={<HomePage />} /><Route path="/about" element={<AboutPage />} /><Route path="/process" element={<ProcessPage />} /><Route path="/contact" element={<ContactPage />} /><Route path="*" element={<NotFoundPage />} /></Routes><BackToTop /></> }
 
 createRoot(document.getElementById('root')).render(<StrictMode><BrowserRouter><App /></BrowserRouter></StrictMode>)
