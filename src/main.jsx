@@ -1,21 +1,34 @@
 import { StrictMode, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Link } from 'react-router-dom'
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import logo from './assets/yn-property-development logo.png'
 import heroImage from './assets/04_Construction/Construction_05_Completed_Modern_Home.png'
+import designImage from './assets/01_Design/Design_01_Architectural_Plans.png'
+import demolitionImage from './assets/02_Demolition/Demolition_01_House_Demolition.png'
+import civilImage from './assets/03_Civil_Works/Civil_Works_01_Drainage_Installation.png'
+import constructionImage from './assets/04_Construction/Construction_01_House_Under_Construction.png'
+import salesImage from './assets/05_Property_Sales/Property_Sales_03_Property_Viewing.png'
+import aboutImage from './assets/03_Civil_Works/Civil_Works_02_Site_Survey.png'
+import aboutTeamImage from './assets/04_Construction/Construction_03_Modern_Home_Exterior.png'
 import './styles.css'
 
 const services = [
-  { label: 'Design', path: '/services/design' },
-  { label: 'Demolition', path: '/services/demolition' },
-  { label: 'Civil Works', path: '/services/civil-works' },
-  { label: 'Construction', path: '/services/construction' },
-  { label: 'Property Sales', path: '/services/property-sales' },
+  { number: '01', label: 'Design', path: '/services/design', description: 'Planning and designing property developments around the land, budget and project objectives.', image: designImage },
+  { number: '02', label: 'Demolition', path: '/services/demolition', description: 'Preparing existing sites for new developments through demolition and site clearance.', image: demolitionImage },
+  { number: '03', label: 'Civil Works', path: '/services/civil-works', description: 'Land preparation, excavation, drainage, retaining walls and development infrastructure.', image: civilImage },
+  { number: '04', label: 'Construction', path: '/services/construction', description: 'Taking approved plans through building and construction to project handover.', image: constructionImage },
+  { number: '05', label: 'Property Sales', path: '/services/property-sales', description: 'Marketing and selling finished homes or lots, including off-the-plan marketing where applicable.', image: salesImage },
 ]
 
-function BrandMark() {
-  return <img className="brand-mark" src={logo} alt="" />
-}
+const processStages = [
+  { number: '01', label: 'Design', description: 'Initial land, budget, planning, design and engineering coordination.', path: '/services/design' },
+  { number: '02', label: 'Demolition', description: 'Preparing the existing site for the new development.', path: '/services/demolition' },
+  { number: '03', label: 'Civil Works', description: 'Earthworks, drainage, access and required infrastructure.', path: '/services/civil-works' },
+  { number: '04', label: 'Construction', description: 'Building and coordinating the approved development through to handover.', path: '/services/construction' },
+  { number: '05', label: 'Property Sales', description: 'Marketing and selling finished homes or lots, including off-the-plan marketing where applicable.', path: '/services/property-sales' },
+]
+
+function BrandMark() { return <img className="brand-mark" src={logo} alt="" /> }
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -23,136 +36,84 @@ function Header() {
   const dropdownRef = useRef(null)
 
   useEffect(() => {
-    const handlePointerDown = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        setServicesOpen(false)
-      }
-    }
+    const handlePointerDown = (event) => { if (dropdownRef.current && !dropdownRef.current.contains(event.target)) setServicesOpen(false) }
+    const handleKeyDown = (event) => { if (event.key === 'Escape') { setServicesOpen(false); setMenuOpen(false) } }
     document.addEventListener('pointerdown', handlePointerDown)
-    return () => document.removeEventListener('pointerdown', handlePointerDown)
+    document.addEventListener('keydown', handleKeyDown)
+    return () => { document.removeEventListener('pointerdown', handlePointerDown); document.removeEventListener('keydown', handleKeyDown) }
   }, [])
+
+  const closeMenu = () => { setMenuOpen(false); setServicesOpen(false) }
+
+  return <header id="site-header" className="site-header"><div className="header-shell">
+    <Link className="brand" to="/" onClick={closeMenu} aria-label="YN Property Development home"><BrandMark /><span className="brand__name"><strong>YN</strong><span>PROPERTY DEVELOPMENT</span></span></Link>
+    <button className={`menu-toggle${menuOpen ? ' is-open' : ''}`} type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen((current) => !current)}><span /><span /><span /></button>
+    <nav className={`main-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
+      <Link to="/" onClick={closeMenu}>Home</Link><Link to="/about" onClick={closeMenu}>About Us</Link>
+      <div className="nav-dropdown" ref={dropdownRef}><button className="nav-dropdown__trigger" type="button" aria-expanded={servicesOpen} onClick={() => setServicesOpen((current) => !current)}>Services <span className="chevron" aria-hidden="true">⌄</span></button><div className={`nav-dropdown__menu${servicesOpen ? ' is-open' : ''}`}>{services.map((service) => <Link key={service.path} to={service.path} tabIndex={servicesOpen ? 0 : -1} onClick={closeMenu}><span>{service.label}</span><span aria-hidden="true">↗</span></Link>)}</div></div>
+      <Link to="/process" onClick={closeMenu}>Our Process</Link><Link to="/projects" onClick={closeMenu}>Projects</Link><Link to="/contact" onClick={closeMenu}>Contact Us</Link><Link className="header-cta" to="/contact" onClick={closeMenu}>Discuss Your Project <span aria-hidden="true">↗</span></Link>
+    </nav>
+  </div></header>
+}
+
+function HeroSection() { return <section className="hero" aria-labelledby="hero-title"><img className="hero__image" src={heroImage} alt="Modern residential property surrounded by landscaped greenery" /><div className="hero__overlay" /><div className="hero__content"><p className="eyebrow hero__eyebrow">PROPERTY DEVELOPMENT · SOUTH EAST QUEENSLAND</p><h1 id="hero-title">We design. We demolish. We do the civil works. We build. We sell. All in-house.</h1><p className="hero__description">YN Property Development is your one-stop shop for property development in South East Queensland. From your first idea for a block of land to the sale of the finished property, our team delivers every stage in-house. You have one point of contact throughout the project, and the people designing, preparing, building and selling your development work together from the start.</p><div className="hero__actions"><Link className="button button--primary" to="/contact">Discuss Your Project <span aria-hidden="true">↗</span></Link><Link className="button button--secondary" to="/services">Explore Our Services <span aria-hidden="true">↗</span></Link></div></div><div className="hero__scroll" aria-hidden="true"><span />Scroll to explore</div></section> }
+
+function IntroSection() { return <section className="intro section" aria-labelledby="intro-title"><div className="section-shell intro__grid"><div><p className="section-kicker">THE YN APPROACH</p><h2 id="intro-title">Property development,<br /><em>all in-house.</em></h2></div><div className="intro__copy"><p>YN Property Development is your one-stop shop for property development in South East Queensland. From your first idea for a block of land to the sale of the finished property, our team delivers every stage in-house.</p><p>You have one point of contact throughout the project, and the people designing, preparing, building and selling your development work together from the start.</p><Link className="text-link" to="/about">More about YN Property Development <span aria-hidden="true">↗</span></Link></div></div></section> }
+
+function ServicesSection() { return <section className="services-section section section--dark" aria-labelledby="services-title"><div className="section-shell"><div className="section-heading section-heading--light"><div><p className="section-kicker">WHAT WE DO</p><h2 id="services-title">Our five core<br /><em>services.</em></h2></div><p>One connected team, delivering every stage of your property development journey.</p></div><div className="service-grid">{services.map((service) => <Link className="service-card" to={service.path} key={service.path}><div className="service-card__image-wrap"><img src={service.image} alt={`${service.label} property development service`} /><span className="service-card__number">{service.number}</span></div><div className="service-card__body"><h3>{service.label}</h3><p>{service.description}</p><span className="service-card__link">Read more <span aria-hidden="true">↗</span></span></div></Link>)}</div></div></section> }
+
+function ProcessSection() { return <section className="process section" aria-labelledby="process-title"><div className="section-shell"><div className="section-heading"><div><p className="section-kicker">THE COMPLETE JOURNEY</p><h2 id="process-title">From land<br /><em>to completion.</em></h2></div><p>Our five divisions work together from the first idea through to the sale of the finished property.</p></div><div className="process-track">{processStages.map((stage, index) => <Link className="process-step" to={stage.path} key={stage.path}><div className="process-step__top"><span>{stage.number}</span>{index < processStages.length - 1 && <i aria-hidden="true" />}</div><h3>{stage.label}</h3><p>{stage.description}</p><span className="process-step__arrow" aria-hidden="true">↗</span></Link>)}</div><Link className="text-link" to="/process">Explore our complete process <span aria-hidden="true">↗</span></Link></div></section> }
+
+function WhySection() { const reasons = ['One point of contact throughout the project.', 'Five connected property development divisions.', 'Coordinated teams working together from the start.', 'A complete development journey from land to sale.', 'In-house property sales and marketing.']; return <section className="why section section--gold" aria-labelledby="why-title"><div className="section-shell why__grid"><div><p className="section-kicker section-kicker--dark">WHY YN PROPERTY DEVELOPMENT</p><h2 id="why-title">One team.<br /><em>Every stage.</em></h2></div><div className="reason-list">{reasons.map((reason, index) => <div className="reason" key={reason}><span>0{index + 1}</span><p>{reason}</p></div>)}</div></div></section> }
+
+function FinalCta() { return <section className="final-cta" aria-labelledby="cta-title"><div className="final-cta__pattern" /><div className="section-shell final-cta__inner"><p className="section-kicker">START THE CONVERSATION</p><h2 id="cta-title">Let's discuss your next<br /><em>property development.</em></h2><p>Have a property development project in mind? Get in touch with YN Property Development to discuss your land, plans and project requirements.</p><Link className="button button--primary" to="/contact">Discuss Your Project <span aria-hidden="true">↗</span></Link></div></section> }
+
+function Footer() {
+  return <footer className="site-footer"><div className="section-shell">
+    <div className="footer-top">
+      <div className="footer-brand"><img src={logo} alt="YN Property Development" /><p className="footer-business-name">YN PROPERTY DEVELOPMENT</p><p>We design. We demolish. We do the civil works. We build. We sell. All in-house.</p></div>
+      <div className="footer-contact"><p className="footer-label">GET IN TOUCH</p><a href="tel:0431270377">0431 270 377</a><a href="mailto:ynpropertydevelopment@gmail.com">ynpropertydevelopment@gmail.com</a><address>84 Browns Plains Rd,<br />Browns Plains, Brisbane QLD 4118,<br />Australia.</address></div>
+      <div className="footer-links"><p className="footer-label">EXPLORE</p><div><Link to="/">Home</Link><Link to="/about">About Us</Link><Link to="/services">Services</Link><Link to="/process">Our Process</Link><Link to="/projects">Projects</Link><Link to="/contact">Contact Us</Link></div></div>
+      <div className="footer-links footer-links--services"><p className="footer-label">OUR SERVICES</p><div><Link to="/services/design">Design</Link><Link to="/services/demolition">Demolition</Link><Link to="/services/civil-works">Civil Works</Link><Link to="/services/construction">Construction</Link><Link to="/services/property-sales">Property Sales</Link></div></div>
+    </div>
+    <div className="footer-bottom"><span>© {new Date().getFullYear()} YN Property Development</span><span className="footer-bottom__actions"><Link to="/privacy-policy">Privacy Policy</Link><Link className="footer-home-button" to="/">Go to Home <span aria-hidden="true">↗</span></Link></span></div>
+  </div></footer>
+}
+
+function HomePage() { return <><Header /><main><HeroSection /><IntroSection /><ServicesSection /><ProcessSection /><WhySection /><FinalCta /></main><Footer /></> }
+
+function AboutPage() {
+  return <>
+    <Header />
+    <main className="about-page">
+      <section className="page-hero page-hero--about" aria-labelledby="about-title"><img src={aboutImage} alt="Property development site survey and planning work" /><div className="page-hero__overlay" /><div className="section-shell page-hero__content"><p className="eyebrow">WHO WE ARE</p><h1 id="about-title">About YN Property<br /><em>Development.</em></h1><p>One connected team for the complete property development journey in South East Queensland.</p></div></section>
+      <section className="about-intro section" aria-labelledby="about-intro-title"><div className="section-shell about-intro__grid"><p className="section-kicker">OUR COMPANY</p><div><h2 id="about-intro-title">Property development,<br /><em>all in-house.</em></h2><p className="about-lead">YN Property Development is your one-stop shop for property development in South East Queensland. From your first idea for a block of land to the sale of the finished property, our team delivers every stage in-house. You have one point of contact throughout the project, and the people designing, preparing, building and selling your development work together from the start.</p></div></div></section>
+      <section className="about-approach section section--soft" aria-labelledby="approach-title"><div className="section-shell about-approach__grid"><div><p className="section-kicker">OUR DEVELOPMENT APPROACH</p><h2 id="approach-title">From your land<br /><em>to the finished property.</em></h2></div><div className="about-copy"><p>Every development starts with the land, the budget and what you want to achieve. Our connected divisions work together across the development journey, giving you one point of contact while the right team takes care of each stage.</p><p>Because the people designing, preparing, building and selling the development work together from the start, each stage is connected to the next.</p></div></div></section>
+      <section className="about-divisions section section--dark" aria-labelledby="divisions-title"><div className="section-shell"><div className="section-heading section-heading--light"><div><p className="section-kicker">OUR STRUCTURE</p><h2 id="divisions-title">Our five core<br /><em>divisions.</em></h2></div><p>Five connected parts of one complete property development journey.</p></div><div className="about-division-grid">{services.map((service) => <Link className="about-division" to={service.path} key={service.path}><span>{service.number}</span><div><h3>{service.label}</h3><p>{service.description}</p></div><b aria-hidden="true">↗</b></Link>)}</div></div></section>
+      <section className="about-contact section" aria-labelledby="contact-approach-title"><div className="section-shell about-contact__grid"><div className="about-contact__image"><img src={aboutTeamImage} alt="Modern residential development prepared for its next stage" /></div><div><p className="section-kicker">ONE POINT OF CONTACT</p><h2 id="contact-approach-title">A connected team<br /><em>working together.</em></h2><p className="about-copy">You have one point of contact throughout the project. Our design, demolition, civil works, construction and property sales divisions work together from the start, so the development journey stays connected from the first idea through to the sale of the finished property.</p><Link className="text-link" to="/contact">Discuss your project <span aria-hidden="true">↗</span></Link></div></div></section>
+      <FinalCta />
+    </main>
+    <Footer />
+  </>
+}
+
+function NotFoundPage() { return <><Header /><main className="not-found"><div className="section-shell"><p className="section-kicker">PAGE NOT FOUND</p><h1>Let's get you<br /><em>back on track.</em></h1><Link className="button button--dark" to="/">Go to Home <span aria-hidden="true">↗</span></Link></div></main><Footer /></> }
+
+function BackToTop() {
+  const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        setServicesOpen(false)
-        setMenuOpen(false)
-      }
-    }
-    document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
+    const handleScroll = () => setVisible(window.scrollY > 360)
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    handleScroll()
+    return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const closeMenu = () => {
-    setMenuOpen(false)
-    setServicesOpen(false)
-  }
+  const scrollToHeader = () => window.scrollTo({ top: 0, behavior: 'smooth' })
 
-  return (
-    <header className="site-header">
-      <div className="header-shell">
-        <Link className="brand" to="/" onClick={closeMenu} aria-label="YN Property Development home">
-          <BrandMark />
-          <span className="brand__name">
-            <strong>YN</strong>
-            <span>PROPERTY DEVELOPMENT</span>
-          </span>
-        </Link>
-
-        <button
-          className={`menu-toggle${menuOpen ? ' is-open' : ''}`}
-          type="button"
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((current) => !current)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-
-        <nav className={`main-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
-          <Link to="/" onClick={closeMenu}>Home</Link>
-          <Link to="/about" onClick={closeMenu}>About Us</Link>
-
-          <div className="nav-dropdown" ref={dropdownRef}>
-            <button
-              className="nav-dropdown__trigger"
-              type="button"
-              aria-expanded={servicesOpen}
-              onClick={() => setServicesOpen((current) => !current)}
-            >
-              Services <span className="chevron" aria-hidden="true">⌄</span>
-            </button>
-            <div className={`nav-dropdown__menu${servicesOpen ? ' is-open' : ''}`}>
-              {services.map((service) => (
-                <Link key={service.path} to={service.path} tabIndex={servicesOpen ? 0 : -1} onClick={closeMenu}>
-                  <span>{service.label}</span>
-                  <span aria-hidden="true">↗</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <Link to="/process" onClick={closeMenu}>Our Process</Link>
-          <Link to="/projects" onClick={closeMenu}>Projects</Link>
-          <Link to="/contact" onClick={closeMenu}>Contact Us</Link>
-          <Link className="header-cta" to="/contact" onClick={closeMenu}>
-            Discuss Your Project <span aria-hidden="true">↗</span>
-          </Link>
-        </nav>
-      </div>
-    </header>
-  )
+  return <button className={`back-to-top${visible ? ' is-visible' : ''}`} type="button" onClick={scrollToHeader} aria-label="Back to top"><span aria-hidden="true">↑</span></button>
 }
 
-function HeroSection() {
-  return (
-    <main>
-      <section className="hero" aria-labelledby="hero-title">
-        <img
-          className="hero__image"
-          src={heroImage}
-          alt="Modern residential property surrounded by landscaped greenery"
-        />
-        <div className="hero__overlay" />
-        <div className="hero__content">
-          <p className="eyebrow hero__eyebrow">PROPERTY DEVELOPMENT · SOUTH EAST QUEENSLAND</p>
-          <h1 id="hero-title">We design. We demolish. We do the civil works. We build. We sell. All in-house.</h1>
-          <p className="hero__description">
-            YN Property Development is your one-stop shop for property development in South East Queensland. From your first idea for a block of land to the sale of the finished property, our team delivers every stage in-house. You have one point of contact throughout the project, and the people designing, preparing, building and selling your development work together from the start.
-          </p>
-          <div className="hero__actions">
-            <Link className="button button--primary" to="/contact">
-              Discuss Your Project <span aria-hidden="true">↗</span>
-            </Link>
-            <Link className="button button--secondary" to="/services">
-              Explore Our Services <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-        </div>
-        <div className="hero__scroll" aria-hidden="true">
-          <span />
-          Scroll to explore
-        </div>
-      </section>
-    </main>
-  )
-}
+function App() { return <><Routes><Route path="/" element={<HomePage />} /><Route path="/about" element={<AboutPage />} /><Route path="*" element={<NotFoundPage />} /></Routes><BackToTop /></> }
 
-function App() {
-  return (
-    <>
-      <Header />
-      <HeroSection />
-    </>
-  )
-}
-
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
-  </StrictMode>,
-)
+createRoot(document.getElementById('root')).render(<StrictMode><BrowserRouter><App /></BrowserRouter></StrictMode>)
