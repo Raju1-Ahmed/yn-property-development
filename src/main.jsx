@@ -314,7 +314,7 @@ function ServicesOverviewPage() {
   </>
 }
 
-const propertyApiRoot = import.meta.env.VITE_PROPERTY_API_BASE || (import.meta.env.DEV ? 'http://localhost:5000/api/property-development' : 'https://yn-build-civil-server.onrender.com/api/property-development')
+const propertyApiRoot = import.meta.env.VITE_PROPERTY_API_BASE || 'https://yn-build-civil-server.onrender.com/api/property-development'
 const serviceQuestionOptions = {
   Design: ['New Residential Home Design', 'Duplex / Dual Occupancy Design', 'Multi-Dwelling Development Design', 'Subdivision / Land Development Design', 'Site Planning & Layout', 'Architectural Plans', 'Engineering Coordination', 'Other — Please Specify'],
   Demolition: ['Residential House Demolition', 'Commercial Building Demolition', 'Partial Demolition', 'Garage / Shed Removal', 'Concrete Slab / Footing Removal', 'Site Clearing', 'Other — Please Specify'],
