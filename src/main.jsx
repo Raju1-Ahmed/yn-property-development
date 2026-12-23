@@ -153,6 +153,20 @@ function ContactPage() {
 
 function FormField({ label, name, type = 'text', value, onChange, error }) { return <div className="form-field"><label htmlFor={name}>{label} <span>*</span></label><input id={name} name={name} type={type} value={value} onChange={onChange} aria-invalid={Boolean(error)} />{error && <small>{error}</small>}</div> }
 
+function ServicesOverviewPage() {
+  return <>
+    <Header />
+    <main className="services-overview-page">
+      <section className="page-hero page-hero--services" aria-labelledby="services-page-title"><img src={civilImage} alt="Property development civil works and site preparation" /><div className="page-hero__overlay" /><div className="section-shell page-hero__content"><p className="eyebrow">WHAT WE DO</p><h1 id="services-page-title">Our Core<br /><em>Services.</em></h1><p>Five connected divisions working together across the complete property development journey.</p></div></section>
+      <section className="services-overview-intro section" aria-labelledby="services-overview-intro-title"><div className="section-shell services-overview-intro__grid"><div><p className="section-kicker">PROPERTY DEVELOPMENT, ALL IN-HOUSE</p><h2 id="services-overview-intro-title">One team for<br /><em>every stage.</em></h2></div><div className="about-copy"><p>YN Property Development manages the property development journey from the first idea for a block of land through to the sale of the finished property.</p><p>Our five core divisions work together from the start, giving you one point of contact throughout the project and a connected team across every stage.</p></div></div></section>
+      <ServicesSection />
+      <ProcessSection />
+      <section className="services-overview-contact section section--soft" aria-labelledby="services-contact-title"><div className="section-shell services-overview-contact__grid"><div><p className="section-kicker">READY TO START?</p><h2 id="services-contact-title">Discuss your<br /><em>development.</em></h2></div><div className="about-copy"><p>Whether you are at the first idea stage or already have plans in place, talk to YN Property Development about your land, project requirements and next steps.</p><Link className="button button--dark" to="/contact">Discuss Your Project <span aria-hidden="true">↗</span></Link></div></div></section>
+    </main>
+    <Footer />
+  </>
+}
+
 function NotFoundPage() { return <><Header /><main className="not-found"><div className="section-shell"><p className="section-kicker">PAGE NOT FOUND</p><h1>Let's get you<br /><em>back on track.</em></h1><Link className="button button--dark" to="/">Go to Home <span aria-hidden="true">↗</span></Link></div></main><Footer /></> }
 
 function BackToTop() {
@@ -170,6 +184,6 @@ function BackToTop() {
   return <button className={`back-to-top${visible ? ' is-visible' : ''}`} type="button" onClick={scrollToHeader} aria-label="Back to top"><span aria-hidden="true">↑</span></button>
 }
 
-function App() { return <><Routes><Route path="/" element={<HomePage />} /><Route path="/about" element={<AboutPage />} /><Route path="/process" element={<ProcessPage />} /><Route path="/contact" element={<ContactPage />} /><Route path="*" element={<NotFoundPage />} /></Routes><BackToTop /></> }
+function App() { return <><Routes><Route path="/" element={<HomePage />} /><Route path="/about" element={<AboutPage />} /><Route path="/services" element={<ServicesOverviewPage />} /><Route path="/process" element={<ProcessPage />} /><Route path="/contact" element={<ContactPage />} /><Route path="*" element={<NotFoundPage />} /></Routes><BackToTop /></> }
 
 createRoot(document.getElementById('root')).render(<StrictMode><BrowserRouter><App /></BrowserRouter></StrictMode>)
