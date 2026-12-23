@@ -70,7 +70,7 @@ button { font: inherit; }
 .nav-dropdown__menu { position: absolute; top: calc(100% + 19px); left: 50%; width: 232px; padding: 8px; opacity: 0; visibility: hidden; pointer-events: none; transform: translate(-50%, -8px); border: 1px solid rgba(24, 37, 31, .11); background: #fff; box-shadow: 0 18px 45px rgba(24, 37, 31, .13); transition: opacity .2s ease, transform .2s ease, visibility .2s ease; }
 .nav-dropdown__menu.is-open { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); }
 .nav-dropdown__menu::before { content: ''; position: absolute; top: -6px; left: calc(50% - 6px); width: 10px; height: 10px; background: #fff; border-left: 1px solid rgba(24, 37, 31, .11); border-top: 1px solid rgba(24, 37, 31, .11); transform: rotate(45deg); }
-.nav-dropdown__menu a { position: relative; z-index: 1; display: flex; justify-content: space-between; padding: 12px 13px; font-size: 13px; transition: color .2s ease, background .2s ease; }
+.nav-dropdown__menu a { position: relative; z-index: 1; display: flex; justify-content: space-between; padding: 12px 13px; color: var(--yn-navy); font-size: 13px; transition: color .2s ease, background .2s ease; }
 .nav-dropdown__menu a:hover { color: var(--yn-gold-deep); background: #f6f3ed; }
 
 .header-cta { display: inline-flex; align-items: center; gap: 11px; padding: 15px 18px; color: var(--yn-white) !important; background: var(--yn-navy); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; transition: background .2s ease, transform .2s ease; }
@@ -361,7 +361,7 @@ button { font: inherit; }
   .nav-dropdown__menu { position: static; display: none; width: 100%; padding: 4px 0 8px 12px; opacity: 1; visibility: visible; pointer-events: auto; transform: none; border: 0; box-shadow: none; background: transparent; }
   .nav-dropdown__menu.is-open { display: block; }
   .nav-dropdown__menu::before { display: none; }
-  .nav-dropdown__menu a { padding: 11px 0; }
+  .nav-dropdown__menu a { padding: 11px 0; color: rgba(255, 255, 255, .82); }
   .header-cta { width: fit-content !important; margin-top: 18px; border: 0 !important; }
   .hero { min-height: calc(100svh - 76px); align-items: flex-end; }
   .hero__image { object-position: 62% center; }
