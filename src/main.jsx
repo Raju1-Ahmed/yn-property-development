@@ -1,7 +1,7 @@
 import { StrictMode, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
-import logo from './assets/yn-property-development logo.png'
+import logo from './assets/yn-property-development logo (1).png'
 import heroImage from './assets/04_Construction/Construction_05_Completed_Modern_Home.png'
 import designImage from './assets/01_Design/Design_01_Architectural_Plans.png'
 import demolitionImage from './assets/02_Demolition/Demolition_01_House_Demolition.png'
@@ -42,7 +42,7 @@ const processStages = [
   { number: '05', label: 'Property Sales', description: 'Marketing and selling finished homes or lots, including off-the-plan marketing where applicable.', path: '/services/property-sales' },
 ]
 
-function BrandMark() { return <img className="brand-mark" src={logo} alt="" /> }
+function BrandMark() { return <img className="brand-logo" src={logo} alt="YN Property Development" /> }
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -60,7 +60,7 @@ function Header() {
   const closeMenu = () => { setMenuOpen(false); setServicesOpen(false) }
 
   return <header id="site-header" className="site-header"><div className="header-shell">
-    <Link className="brand" to="/" onClick={closeMenu} aria-label="YN Property Development home"><BrandMark /><span className="brand__name"><strong>YN</strong><span>PROPERTY DEVELOPMENT</span></span></Link>
+    <Link className="brand" to="/" onClick={closeMenu} aria-label="YN Property Development home"><BrandMark /></Link>
     <button className={`menu-toggle${menuOpen ? ' is-open' : ''}`} type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen((current) => !current)}><span /><span /><span /></button>
     <nav className={`main-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
       <Link to="/" onClick={closeMenu}>Home</Link><Link to="/about" onClick={closeMenu}>About Us</Link>
