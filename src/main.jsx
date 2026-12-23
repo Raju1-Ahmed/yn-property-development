@@ -10,6 +10,8 @@ import constructionImage from './assets/04_Construction/Construction_01_House_Un
 import salesImage from './assets/05_Property_Sales/Property_Sales_03_Property_Viewing.png'
 import aboutImage from './assets/03_Civil_Works/Civil_Works_02_Site_Survey.png'
 import aboutTeamImage from './assets/04_Construction/Construction_03_Modern_Home_Exterior.png'
+import designReviewImage from './assets/01_Design/Design_02_Architect_Reviewing_Plans.png'
+import designConsultImage from './assets/01_Design/Design_03_Design_Consultation.png'
 import './styles.css'
 
 const services = [
@@ -111,6 +113,21 @@ function ProcessPage() {
   </>
 }
 
+function DesignPage() {
+  return <>
+    <Header />
+    <main className="service-detail-page">
+      <section className="page-hero service-detail-hero" aria-labelledby="design-title"><img src={designImage} alt="Architectural plans prepared for a property development" /><div className="page-hero__overlay" /><div className="section-shell page-hero__content"><p className="eyebrow">01 · DESIGN</p><h1 id="design-title">Designing the<br /><em>right development.</em></h1><p>We start with your land, your budget and what you want to achieve.</p></div></section>
+      <section className="service-detail-intro section" aria-labelledby="design-intro-title"><div className="section-shell service-detail-intro__grid"><div><p className="section-kicker">DESIGN</p><h2 id="design-intro-title">Start with the<br /><em>right foundation.</em></h2></div><div className="service-lead"><p>We start with your land, your budget and what you want to achieve. Our design team considers the slope, access, drainage and layout to work out how the site can accommodate a new home, a subdivision or a multi-dwelling development. We prepare the plans and coordinate the engineering and approval applications needed to move the project forward.</p></div></div></section>
+      <section className="service-feature section section--soft" aria-labelledby="site-planning-title"><div className="section-shell service-feature__grid"><div className="service-feature__image"><img src={designReviewImage} alt="Architect reviewing plans for a property development" /></div><div><p className="section-kicker">SITE ASSESSMENT AND PLANNING</p><h2 id="site-planning-title">Understand the land<br /><em>before the plans begin.</em></h2><p className="service-copy">We consider the slope, access, drainage and layout of the site alongside your budget and project objectives. This helps establish how the land can accommodate a new home, a subdivision or a multi-dwelling development.</p></div></div></section>
+      <section className="service-detail-points section" aria-labelledby="design-coordination-title"><div className="section-shell"><div className="section-heading"><div><p className="section-kicker">OUR DESIGN SERVICE</p><h2 id="design-coordination-title">From concept<br /><em>to coordination.</em></h2></div><p>Plans, engineering and approval applications are coordinated to move the project forward.</p></div><div className="service-point-grid"><article className="service-point"><span>01</span><h3>Development design</h3><p>We prepare designs around the land, budget and project objectives, including new homes, subdivisions and multi-dwelling developments.</p></article><article className="service-point"><span>02</span><h3>Engineering coordination</h3><p>We coordinate the engineering information needed to support the development plans and the next stage of the project.</p></article><article className="service-point"><span>03</span><h3>Approval coordination</h3><p>We coordinate the approval applications needed to move the project forward, without making guarantees about approval outcomes or timing.</p></article></div></div></section>
+      <section className="service-feature service-feature--reverse section section--dark" aria-labelledby="design-consultation-title"><div className="section-shell service-feature__grid"><div className="service-feature__image"><img src={designConsultImage} alt="Design consultation for a residential property development" /></div><div><p className="section-kicker">A CONNECTED START</p><h2 id="design-consultation-title">Plans that connect<br /><em>to the next stage.</em></h2><p className="service-copy">Because our design team works with the civil and construction teams from the outset, the plans are prepared with the wider development journey in mind.</p><Link className="text-link text-link--light" to="/contact">Discuss your design project <span aria-hidden="true">↗</span></Link></div></div></section>
+      <FinalCta />
+    </main>
+    <Footer />
+  </>
+}
+
 function ContactPage() {
   const [form, setForm] = useState({ fullName: '', phone: '', email: '', service: '', location: '', details: '' })
   const [errors, setErrors] = useState({})
@@ -184,6 +201,6 @@ function BackToTop() {
   return <button className={`back-to-top${visible ? ' is-visible' : ''}`} type="button" onClick={scrollToHeader} aria-label="Back to top"><span aria-hidden="true">↑</span></button>
 }
 
-function App() { return <><Routes><Route path="/" element={<HomePage />} /><Route path="/about" element={<AboutPage />} /><Route path="/services" element={<ServicesOverviewPage />} /><Route path="/process" element={<ProcessPage />} /><Route path="/contact" element={<ContactPage />} /><Route path="*" element={<NotFoundPage />} /></Routes><BackToTop /></> }
+function App() { return <><Routes><Route path="/" element={<HomePage />} /><Route path="/about" element={<AboutPage />} /><Route path="/services" element={<ServicesOverviewPage />} /><Route path="/services/design" element={<DesignPage />} /><Route path="/process" element={<ProcessPage />} /><Route path="/contact" element={<ContactPage />} /><Route path="*" element={<NotFoundPage />} /></Routes><BackToTop /></> }
 
 createRoot(document.getElementById('root')).render(<StrictMode><BrowserRouter><App /></BrowserRouter></StrictMode>)
