@@ -18,6 +18,9 @@ import demolitionClearanceImage from './assets/02_Demolition/Demolition_06_Site_
 import civilSurveyImage from './assets/03_Civil_Works/Civil_Works_02_Site_Survey.png'
 import civilInfrastructureImage from './assets/03_Civil_Works/Civil_Works_05_Infrastructure_Construction.png'
 import civilHeavyImage from './assets/03_Civil_Works/Civil_Works_06_Heavy_Civil_Site_Work.png'
+import constructionScaffoldImage from './assets/04_Construction/Construction_02_Residential_Scaffolding.png'
+import constructionBuildImage from './assets/04_Construction/Construction_04_Contemporary_Home_Build.png'
+import constructionFinishImage from './assets/04_Construction/Construction_06_Home_Exterior_Finish.png'
 import './styles.css'
 
 const services = [
@@ -174,6 +177,31 @@ function CivilWorksPage() {
   </>
 }
 
+function ConstructionPage() {
+  const constructionPoints = [
+    ['01', 'Approved plans and project coordination', 'We take the approved plans forward and coordinate the build with the wider development team.'],
+    ['02', 'Slab and foundations', 'We manage the slab and foundation stage as the build gets underway.'],
+    ['03', 'Framing and roofing', 'The building frame and roof take shape as construction progresses.'],
+    ['04', 'Building services', 'Building services are coordinated as part of the construction process.'],
+    ['05', 'Internal finishes', 'We manage the internal finishes that bring the approved plans through to completion.'],
+    ['06', 'Trades and inspections coordination', 'We coordinate the trades and inspections throughout the build.'],
+    ['07', 'Project handover', 'We oversee the build through to handover of the completed development.'],
+  ]
+
+  return <>
+    <Header />
+    <main className="service-detail-page">
+      <section className="page-hero service-detail-hero" aria-labelledby="construction-title"><img src={constructionImage} alt="Residential construction project in progress" /><div className="page-hero__overlay" /><div className="section-shell page-hero__content"><p className="eyebrow">04 · CONSTRUCTION</p><h1 id="construction-title">Build the approved<br /><em>plans through to completion.</em></h1><p>Coordinated building and construction from the slab through to handover.</p></div></section>
+      <section className="service-detail-intro section" aria-labelledby="construction-intro-title"><div className="section-shell service-detail-intro__grid"><div><p className="section-kicker">CONSTRUCTION</p><h2 id="construction-intro-title">From approved plans<br /><em>to handover.</em></h2></div><div className="service-lead"><p>Our building team takes the approved plans through to completion. We manage the slab, framing, roofing, services and internal finishes, coordinate the trades and inspections, and oversee the build through to handover. Because our builders work with our design and civil teams from the outset, they already know the site and the details behind the plans.</p></div></div></section>
+      <section className="service-feature section section--soft" aria-labelledby="construction-coordination-title"><div className="section-shell service-feature__grid"><div className="service-feature__image"><img src={constructionScaffoldImage} alt="Residential construction scaffolding and building progress" /></div><div><p className="section-kicker">PROJECT COORDINATION</p><h2 id="construction-coordination-title">A build that starts<br /><em>with the full picture.</em></h2><p className="service-copy">Because our builders work with our design and civil teams from the outset, they already know the site and the details behind the approved plans.</p></div></div></section>
+      <section className="service-detail-points section" aria-labelledby="construction-stages-title"><div className="section-shell"><div className="section-heading"><div><p className="section-kicker">OUR CONSTRUCTION SERVICE</p><h2 id="construction-stages-title">Build, coordinate<br /><em>and hand over.</em></h2></div><p>Construction managed across each stage, from foundations to the completed development.</p></div><div className="service-point-grid service-point-grid--seven">{constructionPoints.map(([number, title, description]) => <article className="service-point" key={number}><span>{number}</span><h3>{title}</h3><p>{description}</p></article>)}</div></div></section>
+      <section className="service-feature service-feature--reverse section section--dark" aria-labelledby="construction-finish-title"><div className="section-shell service-feature__grid"><div className="service-feature__image"><img src={constructionFinishImage} alt="Finished residential home exterior" /></div><div><p className="section-kicker">THROUGH TO HANDOVER</p><h2 id="construction-finish-title">The detail behind<br /><em>the finished home.</em></h2><p className="service-copy">From the slab, framing and roofing through to services, internal finishes and inspections, we oversee the build through to handover.</p><Link className="text-link text-link--light" to="/contact">Discuss your construction project <span aria-hidden="true">↗</span></Link></div></div></section>
+      <FinalCta />
+    </main>
+    <Footer />
+  </>
+}
+
 function ContactPage() {
   const [form, setForm] = useState({ fullName: '', phone: '', email: '', service: '', location: '', details: '' })
   const [errors, setErrors] = useState({})
@@ -247,6 +275,6 @@ function BackToTop() {
   return <button className={`back-to-top${visible ? ' is-visible' : ''}`} type="button" onClick={scrollToHeader} aria-label="Back to top"><span aria-hidden="true">↑</span></button>
 }
 
-function App() { return <><Routes><Route path="/" element={<HomePage />} /><Route path="/about" element={<AboutPage />} /><Route path="/services" element={<ServicesOverviewPage />} /><Route path="/services/design" element={<DesignPage />} /><Route path="/services/demolition" element={<DemolitionPage />} /><Route path="/services/civil-works" element={<CivilWorksPage />} /><Route path="/process" element={<ProcessPage />} /><Route path="/contact" element={<ContactPage />} /><Route path="*" element={<NotFoundPage />} /></Routes><BackToTop /></> }
+function App() { return <><Routes><Route path="/" element={<HomePage />} /><Route path="/about" element={<AboutPage />} /><Route path="/services" element={<ServicesOverviewPage />} /><Route path="/services/design" element={<DesignPage />} /><Route path="/services/demolition" element={<DemolitionPage />} /><Route path="/services/civil-works" element={<CivilWorksPage />} /><Route path="/services/construction" element={<ConstructionPage />} /><Route path="/process" element={<ProcessPage />} /><Route path="/contact" element={<ContactPage />} /><Route path="*" element={<NotFoundPage />} /></Routes><BackToTop /></> }
 
 createRoot(document.getElementById('root')).render(<StrictMode><BrowserRouter><App /></BrowserRouter></StrictMode>)
