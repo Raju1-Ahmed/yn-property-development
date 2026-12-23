@@ -15,6 +15,9 @@ import designConsultImage from './assets/01_Design/Design_03_Design_Consultation
 import demolitionSafetyImage from './assets/02_Demolition/Demolition_02_Demolition_Site_Safety.png'
 import demolitionStructureImage from './assets/02_Demolition/Demolition_04_Structural_Demolition.png'
 import demolitionClearanceImage from './assets/02_Demolition/Demolition_06_Site_Clearance.png'
+import civilSurveyImage from './assets/03_Civil_Works/Civil_Works_02_Site_Survey.png'
+import civilInfrastructureImage from './assets/03_Civil_Works/Civil_Works_05_Infrastructure_Construction.png'
+import civilHeavyImage from './assets/03_Civil_Works/Civil_Works_06_Heavy_Civil_Site_Work.png'
 import './styles.css'
 
 const services = [
@@ -146,6 +149,31 @@ function DemolitionPage() {
   </>
 }
 
+function CivilWorksPage() {
+  const civilPoints = [
+    ['01', 'Excavation and earthworks', 'We shape and prepare the land through excavation and earthworks for the development ahead.'],
+    ['02', 'Cut and fill', 'Cut and fill works help shape the site around the development requirements and approved plans.'],
+    ['03', 'Compaction', 'We carry out compaction as part of preparing the land and infrastructure for the next stage.'],
+    ['04', 'Retaining walls', 'Retaining walls are included where required to support the site and its development layout.'],
+    ['05', 'Stormwater drainage', 'We install stormwater drainage to support the development infrastructure and site requirements.'],
+    ['06', 'Driveways and access', 'We carry out driveway and access works so the site is prepared for the next stage.'],
+    ['07', 'Water and sewer coordination', 'We coordinate water and sewer connections so each lot is ready for the next stage.'],
+  ]
+
+  return <>
+    <Header />
+    <main className="service-detail-page">
+      <section className="page-hero service-detail-hero" aria-labelledby="civil-title"><img src={civilImage} alt="Civil works and drainage installation for property development" /><div className="page-hero__overlay" /><div className="section-shell page-hero__content"><p className="eyebrow">03 · CIVIL WORKS</p><h1 id="civil-title">Shape the land<br /><em>for what comes next.</em></h1><p>Preparing the land and infrastructure for the next stage of development.</p></div></section>
+      <section className="service-detail-intro section" aria-labelledby="civil-intro-title"><div className="section-shell service-detail-intro__grid"><div><p className="section-kicker">CIVIL WORKS</p><h2 id="civil-intro-title">Prepare the site<br /><em>to move forward.</em></h2></div><div className="service-lead"><p>Our civil team shapes the land and installs the infrastructure the development needs. We carry out excavation, cut and fill, compaction, retaining walls, stormwater drainage, driveways and access works. We also coordinate water and sewer connections so each lot is ready for the next stage.</p></div></div></section>
+      <section className="service-feature section section--soft" aria-labelledby="civil-preparation-title"><div className="section-shell service-feature__grid"><div className="service-feature__image"><img src={civilSurveyImage} alt="Site survey and civil works planning" /></div><div><p className="section-kicker">LAND PREPARATION</p><h2 id="civil-preparation-title">Shape the site<br /><em>around the development.</em></h2><p className="service-copy">Our civil team works with the site requirements and approved plans to prepare the land, install the required infrastructure and coordinate the connections needed for the next stage.</p></div></div></section>
+      <section className="service-detail-points section" aria-labelledby="civil-services-title"><div className="section-shell"><div className="section-heading"><div><p className="section-kicker">OUR CIVIL WORKS SERVICE</p><h2 id="civil-services-title">Land, access<br /><em>and infrastructure.</em></h2></div><p>Connected civil works to prepare the development for construction.</p></div><div className="service-point-grid service-point-grid--seven">{civilPoints.map(([number, title, description]) => <article className="service-point" key={number}><span>{number}</span><h3>{title}</h3><p>{description}</p></article>)}</div></div></section>
+      <section className="service-feature service-feature--reverse section section--dark" aria-labelledby="civil-connections-title"><div className="section-shell service-feature__grid"><div className="service-feature__image"><img src={civilInfrastructureImage} alt="Civil infrastructure construction work" /></div><div><p className="section-kicker">CONNECTED INFRASTRUCTURE</p><h2 id="civil-connections-title">Ready for the<br /><em>next stage.</em></h2><p className="service-copy">From earthworks and drainage through to access, water and sewer coordination, our civil team prepares the infrastructure the development needs.</p><Link className="text-link text-link--light" to="/contact">Discuss your civil works project <span aria-hidden="true">↗</span></Link></div></div></section>
+      <FinalCta />
+    </main>
+    <Footer />
+  </>
+}
+
 function ContactPage() {
   const [form, setForm] = useState({ fullName: '', phone: '', email: '', service: '', location: '', details: '' })
   const [errors, setErrors] = useState({})
@@ -219,6 +247,6 @@ function BackToTop() {
   return <button className={`back-to-top${visible ? ' is-visible' : ''}`} type="button" onClick={scrollToHeader} aria-label="Back to top"><span aria-hidden="true">↑</span></button>
 }
 
-function App() { return <><Routes><Route path="/" element={<HomePage />} /><Route path="/about" element={<AboutPage />} /><Route path="/services" element={<ServicesOverviewPage />} /><Route path="/services/design" element={<DesignPage />} /><Route path="/services/demolition" element={<DemolitionPage />} /><Route path="/process" element={<ProcessPage />} /><Route path="/contact" element={<ContactPage />} /><Route path="*" element={<NotFoundPage />} /></Routes><BackToTop /></> }
+function App() { return <><Routes><Route path="/" element={<HomePage />} /><Route path="/about" element={<AboutPage />} /><Route path="/services" element={<ServicesOverviewPage />} /><Route path="/services/design" element={<DesignPage />} /><Route path="/services/demolition" element={<DemolitionPage />} /><Route path="/services/civil-works" element={<CivilWorksPage />} /><Route path="/process" element={<ProcessPage />} /><Route path="/contact" element={<ContactPage />} /><Route path="*" element={<NotFoundPage />} /></Routes><BackToTop /></> }
 
 createRoot(document.getElementById('root')).render(<StrictMode><BrowserRouter><App /></BrowserRouter></StrictMode>)
