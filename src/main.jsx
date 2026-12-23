@@ -12,6 +12,9 @@ import aboutImage from './assets/03_Civil_Works/Civil_Works_02_Site_Survey.png'
 import aboutTeamImage from './assets/04_Construction/Construction_03_Modern_Home_Exterior.png'
 import designReviewImage from './assets/01_Design/Design_02_Architect_Reviewing_Plans.png'
 import designConsultImage from './assets/01_Design/Design_03_Design_Consultation.png'
+import demolitionSafetyImage from './assets/02_Demolition/Demolition_02_Demolition_Site_Safety.png'
+import demolitionStructureImage from './assets/02_Demolition/Demolition_04_Structural_Demolition.png'
+import demolitionClearanceImage from './assets/02_Demolition/Demolition_06_Site_Clearance.png'
 import './styles.css'
 
 const services = [
@@ -128,6 +131,21 @@ function DesignPage() {
   </>
 }
 
+function DemolitionPage() {
+  return <>
+    <Header />
+    <main className="service-detail-page">
+      <section className="page-hero service-detail-hero" aria-labelledby="demolition-title"><img src={demolitionImage} alt="Residential building demolition and site preparation" /><div className="page-hero__overlay" /><div className="section-shell page-hero__content"><p className="eyebrow">02 · DEMOLITION</p><h1 id="demolition-title">Prepare the site<br /><em>for what comes next.</em></h1><p>Safe, coordinated site preparation for the new development.</p></div></section>
+      <section className="service-detail-intro section" aria-labelledby="demolition-intro-title"><div className="section-shell service-detail-intro__grid"><div><p className="section-kicker">DEMOLITION</p><h2 id="demolition-intro-title">A clear site for<br /><em>the next stage.</em></h2></div><div className="service-lead"><p>Our demolition team prepares the site for the new development. We manage service disconnections, remove existing buildings, slabs and footings, and clear designated trees and stumps. We also coordinate asbestos removal where required and organise waste disposal and site clean-up.</p></div></div></section>
+      <section className="service-feature section section--soft" aria-labelledby="disconnections-title"><div className="section-shell service-feature__grid"><div className="service-feature__image"><img src={demolitionSafetyImage} alt="Demolition site safety and preparation work" /></div><div><p className="section-kicker">SERVICE DISCONNECTIONS</p><h2 id="disconnections-title">Plan the site<br /><em>before work begins.</em></h2><p className="service-copy">We coordinate the required service disconnections and prepare the site for the demolition work that follows.</p></div></div></section>
+      <section className="service-detail-points section" aria-labelledby="demolition-work-title"><div className="section-shell"><div className="section-heading"><div><p className="section-kicker">SITE PREPARATION</p><h2 id="demolition-work-title">Remove what is<br /><em>in the way.</em></h2></div><p>Each part of the existing site is prepared for the approved development ahead.</p></div><div className="service-point-grid"><article className="service-point"><span>01</span><h3>Building and structural demolition</h3><p>We remove existing buildings and structures as part of the site preparation for the new development.</p></article><article className="service-point"><span>02</span><h3>Slab and footing removal</h3><p>Existing slabs and footings are removed so the site can be prepared for the next stage of work.</p></article><article className="service-point"><span>03</span><h3>Tree and stump clearance</h3><p>We clear designated trees and stumps where required as part of the approved site preparation.</p></article></div></div></section>
+      <section className="service-feature service-feature--reverse section section--dark" aria-labelledby="clear-site-title"><div className="section-shell service-feature__grid"><div className="service-feature__image"><img src={demolitionClearanceImage} alt="Cleared residential demolition site" /></div><div><p className="section-kicker">CLEAR AND READY</p><h2 id="clear-site-title">Leave the site<br /><em>ready for civil works.</em></h2><p className="service-copy">Where required, we coordinate asbestos removal and organise waste disposal and site clean-up so the site is ready for the next stage of the development.</p><Link className="text-link text-link--light" to="/contact">Discuss your demolition project <span aria-hidden="true">↗</span></Link></div></div></section>
+      <FinalCta />
+    </main>
+    <Footer />
+  </>
+}
+
 function ContactPage() {
   const [form, setForm] = useState({ fullName: '', phone: '', email: '', service: '', location: '', details: '' })
   const [errors, setErrors] = useState({})
@@ -201,6 +219,6 @@ function BackToTop() {
   return <button className={`back-to-top${visible ? ' is-visible' : ''}`} type="button" onClick={scrollToHeader} aria-label="Back to top"><span aria-hidden="true">↑</span></button>
 }
 
-function App() { return <><Routes><Route path="/" element={<HomePage />} /><Route path="/about" element={<AboutPage />} /><Route path="/services" element={<ServicesOverviewPage />} /><Route path="/services/design" element={<DesignPage />} /><Route path="/process" element={<ProcessPage />} /><Route path="/contact" element={<ContactPage />} /><Route path="*" element={<NotFoundPage />} /></Routes><BackToTop /></> }
+function App() { return <><Routes><Route path="/" element={<HomePage />} /><Route path="/about" element={<AboutPage />} /><Route path="/services" element={<ServicesOverviewPage />} /><Route path="/services/design" element={<DesignPage />} /><Route path="/services/demolition" element={<DemolitionPage />} /><Route path="/process" element={<ProcessPage />} /><Route path="/contact" element={<ContactPage />} /><Route path="*" element={<NotFoundPage />} /></Routes><BackToTop /></> }
 
 createRoot(document.getElementById('root')).render(<StrictMode><BrowserRouter><App /></BrowserRouter></StrictMode>)
