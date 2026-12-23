@@ -253,11 +253,14 @@ button { font: inherit; }
 .form-field { margin-bottom: 19px; }
 .form-field label { display: block; margin-bottom: 8px; color: rgba(255, 255, 255, .83); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .form-field label span { color: var(--yn-gold); }
-.form-field input, .form-field select, .form-field textarea { width: 100%; border: 1px solid rgba(255, 255, 255, .18); border-radius: 0; outline: 0; padding: 13px 14px; color: var(--yn-white); background: rgba(255, 255, 255, .05); font: 14px/1.45 'DM Sans', sans-serif; transition: border-color .2s ease, background .2s ease; }
-.form-field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--yn-gold) 50%), linear-gradient(135deg, var(--yn-gold) 50%, transparent 50%); background-position: calc(100% - 17px) 18px, calc(100% - 12px) 18px; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
+.form-field input, .form-field select, .form-field textarea { width: 100%; border: 1px solid rgba(5, 11, 34, .2); border-radius: 0; outline: 0; padding: 13px 14px; color: var(--yn-navy); background: #fff; font: 14px/1.45 'DM Sans', sans-serif; transition: border-color .2s ease, background .2s ease, box-shadow .2s ease; }
+.enquiry-form .form-field input, .enquiry-form .form-field select, .enquiry-form .form-field textarea { border-color: rgba(255, 255, 255, .18); color: var(--yn-white); background: rgba(255, 255, 255, .05); }
+.form-field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--yn-gold-deep) 50%), linear-gradient(135deg, var(--yn-gold-deep) 50%, transparent 50%); background-position: calc(100% - 17px) 18px, calc(100% - 12px) 18px; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
+.enquiry-form .form-field select { background-image: linear-gradient(45deg, transparent 50%, var(--yn-gold) 50%), linear-gradient(135deg, var(--yn-gold) 50%, transparent 50%); }
 .form-field option { color: var(--yn-navy); background: var(--yn-white); }
 .form-field textarea { min-height: 125px; resize: vertical; }
-.form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--yn-gold); background: rgba(255, 255, 255, .09); }
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--yn-gold-deep); background: #fff; box-shadow: 0 0 0 3px rgba(238, 188, 33, .16); }
+.enquiry-form .form-field input:focus, .enquiry-form .form-field select:focus, .enquiry-form .form-field textarea:focus { border-color: var(--yn-gold); background: rgba(255, 255, 255, .09); box-shadow: 0 0 0 3px rgba(238, 188, 33, .12); }
 .form-field input[aria-invalid='true'], .form-field select[aria-invalid='true'], .form-field textarea[aria-invalid='true'] { border-color: #e58c79; }
 .form-field small { display: block; margin-top: 6px; color: #f3a390; font-size: 11px; }
 .form-consent { display: flex; align-items: flex-start; gap: 10px; margin: 3px 0 24px; }
