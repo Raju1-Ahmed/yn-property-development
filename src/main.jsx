@@ -24,12 +24,6 @@ import constructionFinishImage from './assets/04_Construction/Construction_06_Ho
 import salesHomeImage from './assets/05_Property_Sales/Property_Sales_01_Modern_Home.png'
 import salesStrategyImage from './assets/05_Property_Sales/Property_Sales_06_Residential_Listing.png'
 import salesDuskImage from './assets/05_Property_Sales/Property_Sales_04_Home_At_Dusk.png'
-import project01 from './assets/YN-property-development (1).jpeg'
-import project02 from './assets/YN-property-development (10).jpeg'
-import project03 from './assets/YN-property-development (20).jpeg'
-import project04 from './assets/YN-property-development (30).jpeg'
-import project05 from './assets/YN-property-development (40).jpeg'
-import project06 from './assets/YN-property-development (43).jpeg'
 import './styles.css'
 
 const services = [
@@ -237,21 +231,11 @@ function PropertySalesPage() {
 }
 
 function ProjectsPage() {
-  const projects = [
-    { image: project01, number: '01', type: '[DEVELOPMENT TYPE — REPLACE]', title: '[PROJECT NAME — REPLACE]', location: '[PROJECT LOCATION — REPLACE]', description: '[PROJECT DESCRIPTION — REPLACE BEFORE LAUNCH]', status: '[PROJECT STATUS — REPLACE]' },
-    { image: project02, number: '02', type: '[DEVELOPMENT TYPE — REPLACE]', title: '[PROJECT NAME — REPLACE]', location: '[PROJECT LOCATION — REPLACE]', description: '[PROJECT DESCRIPTION — REPLACE BEFORE LAUNCH]', status: '[PROJECT STATUS — REPLACE]' },
-    { image: project03, number: '03', type: '[DEVELOPMENT TYPE — REPLACE]', title: '[PROJECT NAME — REPLACE]', location: '[PROJECT LOCATION — REPLACE]', description: '[PROJECT DESCRIPTION — REPLACE BEFORE LAUNCH]', status: '[PROJECT STATUS — REPLACE]' },
-    { image: project04, number: '04', type: '[DEVELOPMENT TYPE — REPLACE]', title: '[PROJECT NAME — REPLACE]', location: '[PROJECT LOCATION — REPLACE]', description: '[PROJECT DESCRIPTION — REPLACE BEFORE LAUNCH]', status: '[PROJECT STATUS — REPLACE]' },
-    { image: project05, number: '05', type: '[DEVELOPMENT TYPE — REPLACE]', title: '[PROJECT NAME — REPLACE]', location: '[PROJECT LOCATION — REPLACE]', description: '[PROJECT DESCRIPTION — REPLACE BEFORE LAUNCH]', status: '[PROJECT STATUS — REPLACE]' },
-    { image: project06, number: '06', type: '[DEVELOPMENT TYPE — REPLACE]', title: '[PROJECT NAME — REPLACE]', location: '[PROJECT LOCATION — REPLACE]', description: '[PROJECT DESCRIPTION — REPLACE BEFORE LAUNCH]', status: '[PROJECT STATUS — REPLACE]' },
-  ]
-
   return <>
     <Header />
     <main className="projects-page">
-      <section className="page-hero page-hero--projects" aria-labelledby="projects-title"><img src={project01} alt="Residential development project visual" /><div className="page-hero__overlay" /><div className="section-shell page-hero__content"><p className="eyebrow">OUR WORK</p><h1 id="projects-title">Our<br /><em>Projects.</em></h1><p>Explore selected property development work by YN Property Development.</p></div></section>
-      <section className="projects-notice"><div className="section-shell"><strong>Temporary project content</strong><p>These images and project details are temporary website content. Replace each project name, location, development type, description, status and image approval before publishing this page as the company portfolio.</p></div></section>
-      <section className="projects-grid-section section" aria-labelledby="project-gallery-title"><div className="section-shell"><div className="section-heading"><div><p className="section-kicker">PROJECT PORTFOLIO</p><h2 id="project-gallery-title">Selected<br /><em>development work.</em></h2></div><p>Project information below is prepared as editable temporary content for client replacement.</p></div><div className="projects-grid">{projects.map((project) => <article className="project-card" key={project.number}><div className="project-card__image"><img src={project.image} alt={`${project.title} residential development image`} /><span>{project.number}</span></div><div className="project-card__body"><p className="project-card__type">{project.type}</p><h3>{project.title}</h3><p className="project-card__location">{project.location}</p><p className="project-card__description">{project.description}</p><p className="project-card__status">{project.status}</p></div></article>)}</div></div></section>
+      <section className="page-hero page-hero--projects" aria-labelledby="projects-title"><div className="page-hero__solid" /><div className="section-shell page-hero__content"><p className="eyebrow">OUR WORK</p><h1 id="projects-title">Our<br /><em>Projects.</em></h1><p>Genuine property development projects will be showcased here once approved project content is available.</p></div></section>
+      <section className="projects-empty section" aria-labelledby="projects-content-title"><div className="section-shell projects-empty__inner"><div className="projects-empty__icon" aria-hidden="true"><span /><span /><span /></div><p className="section-kicker">PROJECT PORTFOLIO</p><h2 id="projects-content-title">Approved project content<br /><em>coming soon.</em></h2><p>Our project portfolio is being prepared with genuine company project information and approved photographs. Project cards will be published once the project name, location, development type, description, photographs and status have been confirmed.</p><Link className="button button--dark" to="/contact">Discuss Your Project <span aria-hidden="true">↗</span></Link></div></section>
       <FinalCta />
     </main>
     <Footer />
