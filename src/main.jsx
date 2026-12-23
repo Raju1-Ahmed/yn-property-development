@@ -21,6 +21,9 @@ import civilHeavyImage from './assets/03_Civil_Works/Civil_Works_06_Heavy_Civil_
 import constructionScaffoldImage from './assets/04_Construction/Construction_02_Residential_Scaffolding.png'
 import constructionBuildImage from './assets/04_Construction/Construction_04_Contemporary_Home_Build.png'
 import constructionFinishImage from './assets/04_Construction/Construction_06_Home_Exterior_Finish.png'
+import salesHomeImage from './assets/05_Property_Sales/Property_Sales_01_Modern_Home.png'
+import salesStrategyImage from './assets/05_Property_Sales/Property_Sales_06_Residential_Listing.png'
+import salesDuskImage from './assets/05_Property_Sales/Property_Sales_04_Home_At_Dusk.png'
 import './styles.css'
 
 const services = [
@@ -202,6 +205,31 @@ function ConstructionPage() {
   </>
 }
 
+function PropertySalesPage() {
+  const salesPoints = [
+    ['01', 'Property marketing', 'We bring finished homes or lots to market with a considered marketing approach.'],
+    ['02', 'Pricing and marketing strategy', 'We develop a pricing and marketing strategy around the property and the project requirements.'],
+    ['03', 'Property listings', 'We prepare the listing information so buyers can understand what has been designed, built and included.'],
+    ['04', 'Buyer enquiries', 'We handle buyer enquiries and provide information about the finished homes or lots.'],
+    ['05', 'Property inspections', 'We coordinate property inspections as part of bringing the development to market.'],
+    ['06', 'Sales negotiations', 'We negotiate offers as part of the property sales process.'],
+    ['07', 'Off-the-Plan Marketing', 'Where applicable, off-the-plan marketing is included within our Property Sales division.'],
+  ]
+
+  return <>
+    <Header />
+    <main className="service-detail-page">
+      <section className="page-hero service-detail-hero" aria-labelledby="sales-title"><img src={salesHomeImage} alt="Modern residential property prepared for sale" /><div className="page-hero__overlay" /><div className="section-shell page-hero__content"><p className="eyebrow">05 · PROPERTY SALES</p><h1 id="sales-title">Bring the finished<br /><em>development to market.</em></h1><p>In-house property sales and off-the-plan marketing where applicable.</p></div></section>
+      <section className="service-detail-intro section" aria-labelledby="sales-intro-title"><div className="section-shell service-detail-intro__grid"><div><p className="section-kicker">PROPERTY SALES</p><h2 id="sales-intro-title">The team behind<br /><em>what was built.</em></h2></div><div className="service-lead"><p>Our in-house property sales team brings the finished homes or lots to market. We develop a pricing and marketing strategy, prepare the listing, handle buyer enquiries and inspections, and negotiate offers. Buyers can speak with a team that knows what was designed, what was built and what's included.</p></div></div></section>
+      <section className="service-feature section section--soft" aria-labelledby="sales-strategy-title"><div className="section-shell service-feature__grid"><div className="service-feature__image"><img src={salesStrategyImage} alt="Residential property listing and marketing preparation" /></div><div><p className="section-kicker">IN-HOUSE PROPERTY SALES</p><h2 id="sales-strategy-title">A connected marketing<br /><em>and sales strategy.</em></h2><p className="service-copy">Our sales team works with the details behind the development, helping prepare the listing, respond to enquiries and coordinate inspections with an understanding of what was designed, built and included.</p></div></div></section>
+      <section className="service-detail-points section" aria-labelledby="sales-services-title"><div className="section-shell"><div className="section-heading"><div><p className="section-kicker">PROPERTY SALES SERVICE</p><h2 id="sales-services-title">From listing<br /><em>to negotiation.</em></h2></div><p>Property sales and marketing activities connected to the completed development.</p></div><div className="service-point-grid service-point-grid--seven">{salesPoints.map(([number, title, description]) => <article className="service-point" key={number}><span>{number}</span><h3>{title}</h3><p>{description}</p></article>)}</div></div></section>
+      <section className="service-feature service-feature--reverse section section--dark" aria-labelledby="off-plan-title"><div className="section-shell service-feature__grid"><div className="service-feature__image"><img src={salesDuskImage} alt="Modern home prepared for property marketing" /></div><div><p className="section-kicker">OFF-THE-PLAN MARKETING</p><h2 id="off-plan-title">Property Sales,<br /><em>from the start.</em></h2><p className="service-copy">Off-the-plan marketing belongs within our Property Sales division. Where applicable, we support the marketing of the development before completion, subject to the confirmed project and applicable arrangements.</p><Link className="text-link text-link--light" to="/contact">Discuss your property sales project <span aria-hidden="true">↗</span></Link></div></div></section>
+      <FinalCta />
+    </main>
+    <Footer />
+  </>
+}
+
 function ContactPage() {
   const [form, setForm] = useState({ fullName: '', phone: '', email: '', service: '', location: '', details: '' })
   const [errors, setErrors] = useState({})
@@ -275,6 +303,6 @@ function BackToTop() {
   return <button className={`back-to-top${visible ? ' is-visible' : ''}`} type="button" onClick={scrollToHeader} aria-label="Back to top"><span aria-hidden="true">↑</span></button>
 }
 
-function App() { return <><Routes><Route path="/" element={<HomePage />} /><Route path="/about" element={<AboutPage />} /><Route path="/services" element={<ServicesOverviewPage />} /><Route path="/services/design" element={<DesignPage />} /><Route path="/services/demolition" element={<DemolitionPage />} /><Route path="/services/civil-works" element={<CivilWorksPage />} /><Route path="/services/construction" element={<ConstructionPage />} /><Route path="/process" element={<ProcessPage />} /><Route path="/contact" element={<ContactPage />} /><Route path="*" element={<NotFoundPage />} /></Routes><BackToTop /></> }
+function App() { return <><Routes><Route path="/" element={<HomePage />} /><Route path="/about" element={<AboutPage />} /><Route path="/services" element={<ServicesOverviewPage />} /><Route path="/services/design" element={<DesignPage />} /><Route path="/services/demolition" element={<DemolitionPage />} /><Route path="/services/civil-works" element={<CivilWorksPage />} /><Route path="/services/construction" element={<ConstructionPage />} /><Route path="/services/property-sales" element={<PropertySalesPage />} /><Route path="/process" element={<ProcessPage />} /><Route path="/contact" element={<ContactPage />} /><Route path="*" element={<NotFoundPage />} /></Routes><BackToTop /></> }
 
 createRoot(document.getElementById('root')).render(<StrictMode><BrowserRouter><App /></BrowserRouter></StrictMode>)
