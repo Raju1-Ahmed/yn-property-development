@@ -280,6 +280,10 @@ button { font: inherit; }
 .not-found h1 { margin: 0 0 34px; color: var(--yn-navy); font: 600 clamp(44px, 6vw, 78px)/1.04 'Manrope', sans-serif; letter-spacing: -.05em; }
 .not-found h1 em { color: var(--yn-gold-deep); font-style: normal; }
 .projects-notice { color: var(--yn-navy); background: var(--yn-gold); }
+.projects-demo-notice { color: var(--yn-white); background: #8b4a35; }
+.projects-demo-notice .section-shell { display: flex; align-items: center; gap: 25px; padding: 19px 0; }
+.projects-demo-notice strong { font-size: 11px; letter-spacing: .12em; white-space: nowrap; }
+.projects-demo-notice p { max-width: 850px; margin: 0; font-size: 13px; line-height: 1.55; }
 .projects-notice .section-shell { display: flex; align-items: center; gap: 25px; padding: 19px 0; }
 .projects-notice strong { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
 .projects-notice p { max-width: 850px; margin: 0; font-size: 13px; line-height: 1.55; }
@@ -377,6 +381,8 @@ button { font: inherit; }
   .projects-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .projects-notice .section-shell { display: block; padding: 18px 0; }
   .projects-notice strong { display: block; margin-bottom: 8px; }
+  .projects-demo-notice .section-shell { display: block; padding: 18px 0; }
+  .projects-demo-notice strong { display: block; margin-bottom: 8px; }
   .service-point-grid--seven .service-point:last-child { grid-column: auto; }
 }
 

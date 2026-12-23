@@ -24,6 +24,12 @@ import constructionFinishImage from './assets/04_Construction/Construction_06_Ho
 import salesHomeImage from './assets/05_Property_Sales/Property_Sales_01_Modern_Home.png'
 import salesStrategyImage from './assets/05_Property_Sales/Property_Sales_06_Residential_Listing.png'
 import salesDuskImage from './assets/05_Property_Sales/Property_Sales_04_Home_At_Dusk.png'
+import project01 from './assets/YN-property-development (1).jpeg'
+import project02 from './assets/YN-property-development (10).jpeg'
+import project03 from './assets/YN-property-development (20).jpeg'
+import project04 from './assets/YN-property-development (30).jpeg'
+import project05 from './assets/YN-property-development (40).jpeg'
+import project06 from './assets/YN-property-development (43).jpeg'
 import './styles.css'
 
 const services = [
@@ -231,11 +237,21 @@ function PropertySalesPage() {
 }
 
 function ProjectsPage() {
+  const demoProjects = [
+    { image: project01, number: '01', title: 'Demo Residence One', location: 'Sample Location, Queensland', type: 'Residential Development', status: 'Demo status: Concept' },
+    { image: project02, number: '02', title: 'Demo Residence Two', location: 'Sample Location, Brisbane', type: 'Multi-Dwelling Development', status: 'Demo status: In progress' },
+    { image: project03, number: '03', title: 'Demo Homes Collection', location: 'Sample Location, South East Queensland', type: 'New Homes', status: 'Demo status: Completed' },
+    { image: project04, number: '04', title: 'Demo Garden Residences', location: 'Sample Location, Queensland', type: 'Residential Development', status: 'Demo status: Concept' },
+    { image: project05, number: '05', title: 'Demo Courtyard Homes', location: 'Sample Location, Brisbane', type: 'Multi-Dwelling Development', status: 'Demo status: In progress' },
+    { image: project06, number: '06', title: 'Demo Modern Living', location: 'Sample Location, Queensland', type: 'Residential Development', status: 'Demo status: Concept' },
+  ]
+
   return <>
     <Header />
     <main className="projects-page">
       <section className="page-hero page-hero--projects" aria-labelledby="projects-title"><div className="page-hero__solid" /><div className="section-shell page-hero__content"><p className="eyebrow">OUR WORK</p><h1 id="projects-title">Our<br /><em>Projects.</em></h1><p>Genuine property development projects will be showcased here once approved project content is available.</p></div></section>
-      <section className="projects-empty section" aria-labelledby="projects-content-title"><div className="section-shell projects-empty__inner"><div className="projects-empty__icon" aria-hidden="true"><span /><span /><span /></div><p className="section-kicker">PROJECT PORTFOLIO</p><h2 id="projects-content-title">Approved project content<br /><em>coming soon.</em></h2><p>Our project portfolio is being prepared with genuine company project information and approved photographs. Project cards will be published once the project name, location, development type, description, photographs and status have been confirmed.</p><Link className="button button--dark" to="/contact">Discuss Your Project <span aria-hidden="true">↗</span></Link></div></section>
+      <section className="projects-demo-notice"><div className="section-shell"><strong>DEMO CONTENT ONLY — REPLACE BEFORE LAUNCH</strong><p>The project names, locations, descriptions, statuses and images below are sample content for layout testing. Do not publish these as YN Property Development projects until genuine details and image approval are confirmed.</p></div></section>
+      <section className="projects-grid-section section" aria-labelledby="project-gallery-title"><div className="section-shell"><div className="section-heading"><div><p className="section-kicker">PROJECT PORTFOLIO DEMO</p><h2 id="project-gallery-title">Selected<br /><em>development work.</em></h2></div><p>Replace this demo content with approved project information before the website launch.</p></div><div className="projects-grid">{demoProjects.map((project) => <article className="project-card" key={project.number}><div className="project-card__image"><img src={project.image} alt={`${project.title} demo residential development visual`} /><span>{project.number}</span></div><div className="project-card__body"><p className="project-card__type">{project.type}</p><h3>{project.title}</h3><p className="project-card__location">{project.location}</p><p className="project-card__description">Demo project description — replace with the approved project overview before launch.</p><p className="project-card__status">{project.status}</p></div></article>)}</div></div></section>
       <FinalCta />
     </main>
     <Footer />
