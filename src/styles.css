@@ -67,15 +67,15 @@ button { font: inherit; }
 .nav-dropdown__trigger { border: 0; padding: 12px 0; background: transparent; cursor: pointer; color: inherit; display: inline-flex; align-items: center; gap: 6px; }
 .chevron { font-size: 16px; line-height: 10px; transition: transform .2s ease; }
 .nav-dropdown__trigger[aria-expanded='true'] .chevron { transform: rotate(180deg); }
-.nav-dropdown__menu { position: absolute; top: calc(100% + 19px); left: 50%; width: 232px; padding: 8px; opacity: 0; visibility: hidden; pointer-events: none; transform: translate(-50%, -8px); border: 1px solid rgba(24, 37, 31, .11); background: #fff; box-shadow: 0 18px 45px rgba(24, 37, 31, .13); transition: opacity .2s ease, transform .2s ease, visibility .2s ease; }
+.nav-dropdown__menu { position: absolute; top: calc(100% + 15px); left: 50%; width: 292px; padding: 10px; opacity: 0; visibility: hidden; pointer-events: none; transform: translate(-50%, -8px); border: 1px solid rgba(5, 11, 34, .1); border-radius: 10px; background: #fff; box-shadow: 0 22px 55px rgba(5, 11, 34, .2); transition: opacity .2s ease, transform .2s ease, visibility .2s ease; }
 .nav-dropdown__menu.is-open { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); }
 .nav-dropdown__menu::before { content: ''; position: absolute; top: -6px; left: calc(50% - 6px); width: 10px; height: 10px; background: #fff; border-left: 1px solid rgba(24, 37, 31, .11); border-top: 1px solid rgba(24, 37, 31, .11); transform: rotate(45deg); }
-.nav-dropdown__menu a { position: relative; z-index: 1; display: flex; justify-content: space-between; padding: 12px 13px; color: var(--yn-navy); font-size: 13px; transition: color .2s ease, background .2s ease; }
-.nav-dropdown__menu a > span:first-child { display: block; color: inherit; }
-.nav-dropdown__menu a > span:last-child { display: block; margin-left: 16px; color: var(--yn-gold-deep); }
-.nav-dropdown__label { display: block; color: inherit; opacity: 1; visibility: visible; }
-.nav-dropdown__arrow { display: block; flex: 0 0 auto; color: var(--yn-gold-deep); }
-.nav-dropdown__menu a:hover { color: var(--yn-gold-deep); background: #f6f3ed; }
+.nav-dropdown__eyebrow { margin: 4px 12px 7px; color: var(--yn-gold-deep); font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.nav-dropdown__menu a { position: relative; z-index: 1; display: grid; grid-template-columns: 31px minmax(0, 1fr) 20px; gap: 11px; align-items: center; padding: 13px 12px; border-radius: 6px; color: var(--yn-navy); font-size: 13px; transition: color .2s ease, background .2s ease, transform .2s ease; }
+.nav-dropdown__menu a:hover { color: var(--yn-navy); background: #f6f3ed; transform: translateX(3px); }
+.nav-dropdown__index { color: var(--yn-gold-deep); font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+.nav-dropdown__label { display: block; color: inherit; font-weight: 600; opacity: 1; visibility: visible; }
+.nav-dropdown__arrow { display: block; color: var(--yn-gold-deep); font-size: 16px; line-height: 1; text-align: right; }
 
 .header-cta { display: inline-flex; align-items: center; gap: 11px; padding: 15px 18px; color: var(--yn-white) !important; background: var(--yn-navy); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; transition: background .2s ease, transform .2s ease; }
 .header-cta span { font-size: 16px; font-weight: 400; }
@@ -363,14 +363,14 @@ button { font: inherit; }
   .main-nav > a, .nav-dropdown__trigger { width: 100%; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, .14); color: rgba(255, 255, 255, .9); text-align: left; }
   .main-nav > a:hover, .nav-dropdown__trigger:hover, .main-nav > a:focus-visible, .nav-dropdown__trigger:focus-visible { color: var(--yn-gold); }
   .nav-dropdown__trigger { justify-content: space-between; }
-  .nav-dropdown__menu { position: static; display: none; width: 100%; padding: 4px 0 8px 12px; opacity: 1; visibility: visible; pointer-events: auto; transform: none; border: 0; box-shadow: none; background: transparent; }
+  .nav-dropdown__menu { position: static; display: none; width: 100%; padding: 7px 0 9px 10px; opacity: 1; visibility: visible; pointer-events: auto; transform: none; border: 0; border-left: 1px solid rgba(238, 188, 33, .45); border-radius: 0; box-shadow: none; background: transparent; }
   .nav-dropdown__menu.is-open { display: block; }
   .nav-dropdown__menu::before { display: none; }
-  .nav-dropdown__menu a, .nav-dropdown__menu a:hover { padding: 11px 0; color: rgba(255, 255, 255, .9); background: transparent; }
-  .nav-dropdown__menu a > span:first-child { color: rgba(255, 255, 255, .9); }
-  .nav-dropdown__menu a > span:last-child { color: var(--yn-gold); }
-  .nav-dropdown__item { display: grid; grid-template-columns: minmax(0, 1fr) 24px; column-gap: 12px; align-items: center; width: 100%; min-height: 40px; color: #fff !important; font-size: 13px !important; line-height: 1.35; opacity: 1 !important; visibility: visible !important; }
-  .nav-dropdown__label { min-width: 0; color: #fff !important; display: block !important; opacity: 1 !important; visibility: visible !important; text-align: left; white-space: normal; }
+  .nav-dropdown__eyebrow { margin: 3px 12px 5px; color: var(--yn-gold); }
+  .nav-dropdown__menu a, .nav-dropdown__menu a:hover { grid-template-columns: 30px minmax(0, 1fr) 24px; gap: 10px; min-height: 42px; padding: 10px 12px; border-radius: 5px; color: rgba(255, 255, 255, .92); background: transparent; transform: none; }
+  .nav-dropdown__menu a:hover { background: rgba(255, 255, 255, .08); }
+  .nav-dropdown__index { color: var(--yn-gold); }
+  .nav-dropdown__label { min-width: 0; color: #fff !important; display: block !important; font-weight: 500; opacity: 1 !important; visibility: visible !important; text-align: left; white-space: normal; }
   .nav-dropdown__arrow { color: var(--yn-gold) !important; display: block !important; opacity: 1 !important; visibility: visible !important; text-align: right; }
   .header-cta { width: fit-content !important; margin-top: 18px; border: 0 !important; }
   .hero { min-height: calc(100svh - 76px); align-items: flex-end; }
