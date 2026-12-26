@@ -293,6 +293,15 @@ button { font: inherit; }
 .enquiry-form--final .file-drop small { color: var(--yn-muted); font-size: 11px; font-weight: 400; }
 .enquiry-form--final .form-status { color: var(--yn-navy); border-left-color: var(--yn-gold-deep); }
 .form-honeypot { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important; }
+.success-modal { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(5, 11, 34, .72); backdrop-filter: blur(5px); }
+.success-modal__dialog { position: relative; width: min(100%, 560px); padding: 54px 46px 46px; background: var(--yn-white); box-shadow: 0 24px 70px rgba(5, 11, 34, .3); text-align: center; }
+.success-modal__close { position: absolute; top: 15px; right: 17px; width: 36px; height: 36px; border: 1px solid var(--yn-border); color: var(--yn-navy); background: transparent; cursor: pointer; font-size: 24px; line-height: 1; }
+.success-modal__close:hover { color: var(--yn-white); background: var(--yn-navy); }
+.success-modal__mark { width: 48px; height: 48px; display: grid; place-items: center; margin: 0 auto 22px; border-radius: 50%; color: var(--yn-navy); background: var(--yn-gold); font-size: 23px; }
+.success-modal__dialog h2 { margin: 0; color: var(--yn-navy); font: 600 clamp(34px, 5vw, 54px)/1.04 'Manrope', sans-serif; letter-spacing: -.045em; }
+.success-modal__dialog h2 em { color: var(--yn-gold-deep); font-style: normal; }
+.success-modal__dialog > p:not(.section-kicker) { margin: 24px auto 0; max-width: 450px; color: var(--yn-muted); font-size: 15px; line-height: 1.7; }
+.success-modal__actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
 .wizard-panel h2, .wizard-success h2 { margin: 0; color: var(--yn-navy); font: 600 clamp(32px, 4vw, 50px)/1.05 'Manrope', sans-serif; letter-spacing: -.04em; }
 .wizard-success { text-align: center; padding: 90px 42px; }.wizard-success h2 em { color: var(--yn-gold-deep); font-style: normal; }.wizard-success p:not(.section-kicker) { color: var(--yn-muted); line-height: 1.6; }
 .wizard-help { margin: 12px 0 30px; color: var(--yn-muted); font-size: 15px; }
