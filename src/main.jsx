@@ -1,6 +1,6 @@
 import { StrictMode, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
 import logo from './assets/yn-property-development logo (1).png'
 import heroImage from './assets/04_Construction/Construction_05_Completed_Modern_Home.png'
 import designImage from './assets/01_Design/Design_01_Architectural_Plans.png'
@@ -54,6 +54,7 @@ function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
   const dropdownRef = useRef(null)
+  const location = useLocation()
 
   useEffect(() => {
     const handlePointerDown = (event) => { if (dropdownRef.current && !dropdownRef.current.contains(event.target)) setServicesOpen(false) }
@@ -64,13 +65,14 @@ function Header() {
   }, [])
 
   const closeMenu = () => { setMenuOpen(false); setServicesOpen(false) }
+  const toggleMenu = () => { if (menuOpen) closeMenu(); else setMenuOpen(true) }
 
   return <header id="site-header" className="site-header"><div className="header-shell">
     <Link className="brand" to="/" onClick={closeMenu} aria-label="YN Property Development home"><BrandMark /></Link>
-    <button className={`menu-toggle${menuOpen ? ' is-open' : ''}`} type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen((current) => !current)}><span /><span /><span /></button>
+    <button className={`menu-toggle${menuOpen ? ' is-open' : ''}`} type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} onClick={toggleMenu}><span /><span /><span /></button>
     <nav className={`main-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
       <Link to="/" onClick={closeMenu}>Home</Link><Link to="/about" onClick={closeMenu}>About Us</Link>
-      <div className="nav-dropdown" ref={dropdownRef}><button className="nav-dropdown__trigger" type="button" aria-expanded={servicesOpen} onClick={() => setServicesOpen((current) => !current)}>Services <span className="chevron" aria-hidden="true">⌄</span></button><div className={`nav-dropdown__menu${servicesOpen ? ' is-open' : ''}`}><p className="nav-dropdown__eyebrow">Our services</p>{services.map((service) => <Link className="nav-dropdown__item" key={service.path} to={service.path} tabIndex={servicesOpen ? 0 : -1} onClick={closeMenu}><span className="nav-dropdown__index">{service.number}</span><span className="nav-dropdown__label">{service.label}</span><span className="nav-dropdown__arrow" aria-hidden="true">↗</span></Link>)}</div></div>
+      <div className="nav-dropdown" ref={dropdownRef}><button className="nav-dropdown__trigger" type="button" aria-expanded={servicesOpen} aria-controls="services-navigation" onClick={() => setServicesOpen((current) => !current)}>Services <span className="chevron" aria-hidden="true">⌄</span></button><div id="services-navigation" className={`nav-dropdown__menu${servicesOpen ? ' is-open' : ''}`} aria-hidden={!servicesOpen} hidden={!servicesOpen}><p className="nav-dropdown__eyebrow">Our services</p>{services.map((service) => <Link className={`nav-dropdown__item${location.pathname === service.path ? ' is-current' : ''}`} key={service.path} to={service.path} tabIndex={servicesOpen ? 0 : -1} aria-current={location.pathname === service.path ? 'page' : undefined} onClick={closeMenu}><span className="nav-dropdown__index">{service.number}</span><span className="nav-dropdown__label">{service.label}</span><span className="nav-dropdown__arrow" aria-hidden="true">↗</span></Link>)}</div></div>
       <Link to="/process" onClick={closeMenu}>Our Process</Link><Link to="/projects" onClick={closeMenu}>Projects</Link><Link to="/contact" onClick={closeMenu}>Contact Us</Link><Link className="header-cta" to="/project-enquiry" onClick={closeMenu}>Discuss Your Project <span aria-hidden="true">↗</span></Link>
     </nav>
   </div></header>
