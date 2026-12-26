@@ -50,6 +50,8 @@ const processStages = [
 
 function BrandMark() { return <img className="brand-logo" src={logo} alt="YN Property Development" /> }
 
+function ArrowIcon() { return <svg className="nav-dropdown__arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg> }
+
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
@@ -72,7 +74,7 @@ function Header() {
     <button className={`menu-toggle${menuOpen ? ' is-open' : ''}`} type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} onClick={toggleMenu}><span /><span /><span /></button>
     <nav className={`main-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
       <Link to="/" onClick={closeMenu}>Home</Link><Link to="/about" onClick={closeMenu}>About Us</Link>
-      <div className="nav-dropdown" ref={dropdownRef}><button className="nav-dropdown__trigger" type="button" aria-expanded={servicesOpen} aria-controls="services-navigation" onClick={() => setServicesOpen((current) => !current)}>Services <span className="chevron" aria-hidden="true">⌄</span></button><div id="services-navigation" className={`nav-dropdown__menu${servicesOpen ? ' is-open' : ''}`} aria-hidden={!servicesOpen} hidden={!servicesOpen}><p className="nav-dropdown__eyebrow">Our services</p>{services.map((service) => <Link className={`nav-dropdown__item${location.pathname === service.path ? ' is-current' : ''}`} key={service.path} to={service.path} tabIndex={servicesOpen ? 0 : -1} aria-current={location.pathname === service.path ? 'page' : undefined} onClick={closeMenu}><span className="nav-dropdown__index">{service.number}</span><span className="nav-dropdown__label">{service.label}</span><span className="nav-dropdown__arrow" aria-hidden="true">↗</span></Link>)}</div></div>
+      <div className="nav-dropdown" ref={dropdownRef}><button className="nav-dropdown__trigger" type="button" aria-expanded={servicesOpen} aria-controls="services-navigation" onClick={() => setServicesOpen((current) => !current)}>Services <span className="chevron" aria-hidden="true">⌄</span></button><div id="services-navigation" className={`nav-dropdown__menu${servicesOpen ? ' is-open' : ''}`} aria-hidden={!servicesOpen} hidden={!servicesOpen}><p className="nav-dropdown__eyebrow">Our services</p>{services.map((service) => <Link className={`nav-dropdown__item${location.pathname === service.path ? ' is-current' : ''}`} key={service.path} to={service.path} tabIndex={servicesOpen ? 0 : -1} aria-current={location.pathname === service.path ? 'page' : undefined} onClick={closeMenu}><span className="nav-dropdown__index">{service.number}</span><span className="nav-dropdown__label">{service.label}</span><span className="nav-dropdown__arrow"><ArrowIcon /></span></Link>)}</div></div>
       <Link to="/process" onClick={closeMenu}>Our Process</Link><Link to="/projects" onClick={closeMenu}>Projects</Link><Link to="/contact" onClick={closeMenu}>Contact Us</Link><Link className="header-cta" to="/project-enquiry" onClick={closeMenu}>Discuss Your Project <span aria-hidden="true">↗</span></Link>
     </nav>
   </div></header>
