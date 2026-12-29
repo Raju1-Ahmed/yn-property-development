@@ -416,6 +416,16 @@ const privacyPolicySections = [
 
 function PrivacyPolicyPage() { return <><Header /><main className="privacy-policy-page"><div className="section-shell privacy-policy-shell"><div className="privacy-policy-intro"><p className="section-kicker">PRIVACY POLICY</p><h1>Your information,<br /><em>handled carefully.</em></h1><p>Last Updated: 24 December 2026</p></div><div className="privacy-policy-content">{privacyPolicySections.map((section, index) => <section className="privacy-policy-section" key={section.title}><p className="privacy-policy-number">{String(index + 1).padStart(2, '0')}</p><div><h2>{section.title}</h2>{section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}{section.items && <ul>{section.items.map((item) => <li key={item}>{item}</li>)}</ul>}{section.after && <p>{section.after}</p>}{section.link && <p><a href={section.link} target="_blank" rel="noreferrer">Visit the OAIC website</a></p>}{section.contact && <address><strong>Business:</strong> YN Property Development<br /><strong>Email:</strong> <a href="mailto:ynpropertydevelopment@gmail.com">ynpropertydevelopment@gmail.com</a></address>}</div></section>)}</div></div></main><Footer /></> }
 
+function ScrollToTop() {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+  }, [pathname])
+
+  return null
+}
+
 function BackToTop() {
   const [visible, setVisible] = useState(false)
 
@@ -431,6 +441,6 @@ function BackToTop() {
   return <button className={`back-to-top${visible ? ' is-visible' : ''}`} type="button" onClick={scrollToHeader} aria-label="Back to top"><span aria-hidden="true">↑</span></button>
 }
 
-function App() { return <><Routes><Route path="/" element={<HomePage />} /><Route path="/about" element={<AboutPage />} /><Route path="/services" element={<ServicesOverviewPage />} /><Route path="/services/design" element={<DesignPage />} /><Route path="/services/demolition" element={<DemolitionPage />} /><Route path="/services/civil-works" element={<CivilWorksPage />} /><Route path="/services/construction" element={<ConstructionPage />} /><Route path="/services/property-sales" element={<PropertySalesPage />} /><Route path="/process" element={<ProcessPage />} /><Route path="/projects" element={<ProjectsPage />} /><Route path="/project-enquiry" element={<PropertyEnquiryPage />} /><Route path="/admin" element={<AdminDashboardPage />} /><Route path="/contact" element={<ContactPage />} /><Route path="/privacy-policy" element={<PrivacyPolicyPage />} /><Route path="*" element={<NotFoundPage />} /></Routes><BackToTop /></> }
+function App() { return <><ScrollToTop /><Routes><Route path="/" element={<HomePage />} /><Route path="/about" element={<AboutPage />} /><Route path="/services" element={<ServicesOverviewPage />} /><Route path="/services/design" element={<DesignPage />} /><Route path="/services/demolition" element={<DemolitionPage />} /><Route path="/services/civil-works" element={<CivilWorksPage />} /><Route path="/services/construction" element={<ConstructionPage />} /><Route path="/services/property-sales" element={<PropertySalesPage />} /><Route path="/process" element={<ProcessPage />} /><Route path="/projects" element={<ProjectsPage />} /><Route path="/project-enquiry" element={<PropertyEnquiryPage />} /><Route path="/admin" element={<AdminDashboardPage />} /><Route path="/contact" element={<ContactPage />} /><Route path="/privacy-policy" element={<PrivacyPolicyPage />} /><Route path="*" element={<NotFoundPage />} /></Routes><BackToTop /></> }
 
 createRoot(document.getElementById('root')).render(<StrictMode><BrowserRouter><App /></BrowserRouter></StrictMode>)
