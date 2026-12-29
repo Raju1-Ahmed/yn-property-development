@@ -279,6 +279,8 @@ button { font: inherit; }
 .form-submit[disabled] { display: inline-flex; align-items: center; justify-content: center; gap: 10px; cursor: wait; opacity: .82; }
 .form-submit[disabled]::after { content: ''; width: 15px; height: 15px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: enquiry-submit-spin .7s linear infinite; }
 @keyframes enquiry-submit-spin { to { transform: rotate(360deg); } }
+body:has(.enquiry-page .form-submit[disabled])::before { content: ''; position: fixed; z-index: 999; inset: 0; background: rgba(5, 11, 34, .58); backdrop-filter: blur(8px); pointer-events: all; }
+body:has(.enquiry-page .form-submit[disabled])::after { content: ''; position: fixed; z-index: 1000; top: 50%; left: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border: 4px solid rgba(255, 255, 255, .35); border-top-color: var(--yn-gold); border-radius: 50%; animation: enquiry-submit-spin .75s linear infinite; }
 .form-status { margin: 20px 0 0; padding: 13px 15px; border-left: 2px solid var(--yn-gold); color: rgba(255, 255, 255, .8); font-size: 12px; line-height: 1.55; }
 .page-hero--enquiry { display: none; }
 .enquiry-page > .enquiry-wizard { padding-top: clamp(3rem, 7vw, 6rem); }
