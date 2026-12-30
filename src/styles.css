@@ -332,6 +332,8 @@ body:has(.enquiry-page .form-submit[disabled])::after { content: ''; position: f
 .admin-detail-actions { display: flex; align-items: center; gap: 12px; margin-top: 22px; color: var(--yn-navy); font-size: 12px; font-weight: 700; }
 .admin-detail-actions select { padding: 8px; border: 1px solid var(--yn-border); background: #fff; }
 .admin-header__meta { margin: -16px 0 0; color: var(--yn-muted); font-size: 13px; }
+.admin-header__actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.admin-header__actions button:disabled { cursor: not-allowed; opacity: .5; }
 .admin-summary--five { grid-template-columns: repeat(5, 1fr); }
 .admin-summary__warning strong, .admin-summary__warning span { color: #b64f3d; }
 .admin-toolbar { display: grid; grid-template-columns: minmax(240px, 1fr) 170px 170px auto; gap: 12px; margin-bottom: 12px; }
