@@ -80,11 +80,6 @@ button { font: inherit; }
 .nav-dropdown__arrow-icon { width: 16px; height: 16px; display: block; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; transition: transform .2s ease, stroke-width .2s ease; }
 .nav-dropdown__menu a:hover .nav-dropdown__arrow-icon { transform: translate(2px, -2px); stroke-width: 2; }
 
-@media (min-width: 821px) {
-  .nav-dropdown:hover .nav-dropdown__menu, .nav-dropdown:focus-within .nav-dropdown__menu { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); }
-  .nav-dropdown:hover .nav-dropdown__trigger .chevron, .nav-dropdown:focus-within .nav-dropdown__trigger .chevron { transform: rotate(180deg); }
-}
-
 .header-cta { display: inline-flex; align-items: center; gap: 11px; padding: 15px 18px; color: var(--yn-white) !important; background: var(--yn-navy); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; transition: background .2s ease, transform .2s ease; }
 .header-cta span { font-size: 16px; font-weight: 400; }
 .header-cta:hover { background: var(--yn-gold-deep); transform: translateY(-1px); }
